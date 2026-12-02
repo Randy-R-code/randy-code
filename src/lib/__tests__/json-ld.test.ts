@@ -57,6 +57,14 @@ describe("buildVideoGameSchema", () => {
     expect(schema).not.toHaveProperty("offers");
     expect(schema).not.toHaveProperty("aggregateRating");
   });
+
+  it("declares only French and no download link for the unreleased FR-only game", () => {
+    const game = games.find((g) => g.slug === "je-coinche");
+    if (!game) throw new Error("fixture game missing");
+    const schema = buildVideoGameSchema(game);
+    expect(schema.inLanguage).toEqual(["fr"]);
+    expect(schema).not.toHaveProperty("downloadUrl");
+  });
 });
 
 describe("buildSoftwareApplicationSchema", () => {

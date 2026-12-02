@@ -1,17 +1,19 @@
 export interface Localized {
   fr: string;
-  en: string;
+  en?: string;
 }
 
 export interface Game {
   slug: string;
   name: string;
-  status: "available";
+  status: "available" | "coming-soon";
+  languages: ("fr" | "en")[];
+  accent?: string;
   tagline: Localized;
   summary: Localized;
   genre: Localized;
-  worlds: number;
-  levelsPerWorld: number;
+  worlds?: number;
+  levelsPerWorld?: number;
   symbol: { src: string; alt: string };
   technologies: string[];
   banner: { src: string; width: number; height: number };
@@ -25,6 +27,7 @@ export const games: Game[] = [
     slug: "as-it-should-be",
     name: "As It Should Be",
     status: "available",
+    languages: ["fr", "en"],
     tagline: {
       fr: "Placer les pièces, lancer la réaction.",
       en: "Place the parts, run the reaction.",
@@ -101,6 +104,28 @@ export const games: Game[] = [
     },
     privacyReviewed: true,
   },
+  {
+    slug: "je-coinche",
+    name: "Je Coinche !",
+    status: "coming-soon",
+    languages: ["fr"],
+    accent: "#F2B544",
+    tagline: { fr: "La coinche entre amis, où que vous soyez." },
+    summary: {
+      fr: "La belote coinchée en ligne : quatre joueurs, deux équipes, un salon privé accessible par un code. Sans inscription obligatoire, sans publicité.",
+    },
+    genre: { fr: "Jeu de cartes multijoueur" },
+    symbol: { src: "/games/je-coinche/symbol.png", alt: "" },
+    technologies: ["React Native", "Expo", "Convex", "TypeScript"],
+    banner: {
+      src: "/games/je-coinche/banner.jpg",
+      width: 1933,
+      height: 813,
+    },
+    screenshots: [],
+    stores: {},
+    privacyReviewed: false,
+  },
 ];
 
 export function getGame(slug: string): Game | undefined {
@@ -110,6 +135,7 @@ export function getGame(slug: string): Game | undefined {
 export function gameStatusLabel(status: Game["status"]): Localized {
   const labels: Record<Game["status"], Localized> = {
     available: { fr: "Disponible", en: "Available" },
+    "coming-soon": { fr: "Bientôt disponible", en: "Coming soon" },
   };
   return labels[status];
 }

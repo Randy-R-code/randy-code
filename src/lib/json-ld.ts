@@ -90,7 +90,7 @@ export function buildVideoGameSchema(game: Game) {
     url: `https://randy-code.dev/games/${game.slug}`,
     image: `https://randy-code.dev/games/${game.slug}/opengraph-image`,
     genre: game.genre.en,
-    inLanguage: ["fr", "en"],
+    inLanguage: game.languages,
     ...(game.stores.googlePlay && { downloadUrl: game.stores.googlePlay }),
     author: {
       "@type": "Organization",

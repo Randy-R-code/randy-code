@@ -9,6 +9,22 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.18.0] — 2026-12-02
+
+### Added
+
+- **Je Coinche !** — a third Games Arcade entry: an online multiplayer belote
+  coinchée in French, with its own page (rules, how it plays, features), a
+  privacy policy and an account-deletion page for Google Play. It is shown as
+  coming soon on Google Play, with no store link or screenshots yet.
+
+### Changed
+
+- Games Arcade now supports games that are not released yet and games
+  available in French only: the status badge reads "Bientôt disponible", and
+  the structured data declares each game's own languages and omits the
+  download link until a store listing exists.
+
 ## [1.17.0] — 2026-11-01
 
 ### Added

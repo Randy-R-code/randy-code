@@ -21,6 +21,9 @@ for (const route of [
   "/games",
   "/games/as-it-should-be",
   "/games/as-it-should-be/privacy",
+  "/games/je-coinche",
+  "/games/je-coinche/privacy",
+  "/games/je-coinche/delete-account",
 ]) {
   test(`${route} loads with a visible title`, async ({ page }) => {
     await page.goto(route);

@@ -8,7 +8,7 @@ function GameScreenshotRail({ game, lang }: { game: Game; lang: "fr" | "en" }) {
       label={lang === "fr" ? "Captures d'écran" : "Screenshots"}
       shots={game.screenshots.map((shot) => ({
         src: `/games/${game.slug}/screenshots/${lang}/${shot.file}`,
-        alt: shot.caption[lang],
+        alt: shot.caption[lang] ?? shot.caption.fr,
       }))}
     />
   );
