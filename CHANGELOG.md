@@ -9,6 +9,23 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.18.2] — 2026-12-03
+
+### Added
+
+- **Nymelya case study** — a full case study (context, objectives, role,
+  solution, architecture, technical choices, difficulties, security,
+  learnings) and four real screenshots in a gallery.
+
+### Changed
+
+- Nymelya is now available on Google Play: the beta label is gone, and its
+  card and case study link to the store listing and its privacy policy.
+- Nymelya replaces Kidarys among the featured projects on the home page and
+  article footers.
+- Nymelya's summary no longer mentions AI-generated stories, which are not
+  part of the released app.
+
 ## [1.18.1] — 2026-12-03
 
 ### Added

@@ -216,7 +216,7 @@ export const projects: Project[] = [
       },
     ],
     logo: { src: "/projects/logos/kidarys.png", alt: "" },
-    featured: true,
+    featured: false,
     caseStudy: {
       context:
         "Quand on confie un enfant, la journée se raconte par morceaux : un message le midi, un mot sur un papier, un récit oral le soir. Les parents veulent savoir comment s'est passée la journée sans avoir à demander ; la personne qui garde n'a pas le temps de tout rédiger. Kidarys est né de cet écart.",
@@ -241,15 +241,15 @@ export const projects: Project[] = [
     slug: "nymelya",
     name: "Nymelya",
     type: "product",
-    status: "beta",
+    status: "active",
     tagline:
       "Des histoires audio pour enfants, racontées par les voix de ceux qui les aiment, même à distance.",
     problem:
       "Les enfants écoutent des histoires, mais rarement dans la voix de leurs grands-parents ou de leurs proches, surtout quand ils vivent loin, et les parents n'ont aucune garantie sur ce que leur enfant entend.",
     solution:
-      "Une application qui réunit un catalogue éditorial d'histoires, de berceuses et de comptines, des histoires personnalisées générées par IA, des narrations enregistrées par les proches et une bibliothèque familiale privée, avec validation par les parents.",
+      "Une application qui réunit un catalogue éditorial d'histoires, des histoires écrites et racontées par les proches, et une bibliothèque familiale privée, avec validation par les parents.",
     result:
-      "Application en cours de construction, en phase de pré-lancement : Android d'abord, via les tests Google Play.",
+      "Application Android disponible sur Google Play, avec un site web (nymelya.com).",
     technologies: [
       "React Native",
       "Expo",
@@ -258,8 +258,48 @@ export const projects: Project[] = [
       "Convex",
     ],
     projectUrl: "https://nymelya.com",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.nymelya",
+    privacyUrl: "https://nymelya.com/privacy",
+    screenshotHeight: 1075,
+    screenshots: [
+      {
+        src: "/projects/nymelya/screenshots/nymelya-accueil.webp",
+        alt: "Accueil de Nymelya : l'histoire à reprendre, les histoires pour ce soir et les nouveautés du catalogue.",
+      },
+      {
+        src: "/projects/nymelya/screenshots/nymelya-enregistrer-ma-voix.webp",
+        alt: "Enregistrement d'une narration en cours, avec le texte de l'histoire à lire et les boutons Pause et Terminer.",
+      },
+      {
+        src: "/projects/nymelya/screenshots/nymelya-famille.webp",
+        alt: "Écran Famille : les profils des enfants et les membres invités, parent administrateur et proches.",
+      },
+      {
+        src: "/projects/nymelya/screenshots/nymelya-mode-nuit.webp",
+        alt: "Lecteur en mode nuit : une histoire du soir en cours d'écoute, avec le bouton Ajouter ma voix.",
+      },
+    ],
     logo: { src: "/projects/logos/nymelya.png", alt: "" },
-    featured: false,
+    featured: true,
+    caseStudy: {
+      context:
+        "Les enfants écoutent beaucoup d'histoires, mais rarement dans la voix de leurs grands-parents, surtout quand la famille vit loin. Les parents, eux, veulent une écoute sans écran au moment du coucher, et savoir exactement ce que leur enfant entend. Nymelya part de ces deux envies : rapprocher les générations par la voix, dans un cadre que les parents maîtrisent.",
+      objectives:
+        "Un compagnon du coucher, calme et digne de confiance. Pas de série à entretenir, pas de notification insistante, pas de lecture automatique sans fin, pas de publicité : l'application ne cherche pas à retenir l'enfant. Elle doit aussi rester simple pour des grands-parents peu à l'aise avec la technique : grandes cibles, mots simples, une action principale par écran.",
+      role: "Je conçois et développe Nymelya : produit, backend, application mobile, studio web, site et back-office.",
+      solution:
+        "Un catalogue d'histoires (contes classiques, histoires originales et histoires courtes pour s'endormir), raconté par une voix éditoriale unique. Chaque famille crée son espace et invite ses proches par email, avec trois rôles : administrateur, parent et proche. Les proches écrivent des histoires et enregistrent leurs narrations, sur mobile ou dans un studio web simplifié, avec pause, réécoute et nouvel essai avant l'envoi. Un parent valide chaque contribution avant qu'elle n'apparaisse dans la bibliothèque familiale. L'écoute reprend là où elle s'était arrêtée, en arrière-plan et depuis l'écran verrouillé.",
+      architecture:
+        "Un backend Convex partagé entre une application Expo (Android d'abord) et une application web TanStack Start, qui regroupe le site public, le studio des proches et un back-office d'administration. Connexion par code email avec Better Auth. Les fichiers audio sont stockés en privé, hébergés en France, et lus via des URL signées de courte durée. Les enregistrements faits dans le navigateur sont convertis côté serveur dans un format lisible partout, en gardant l'original.",
+      technicalChoices:
+        "Le texte et l'audio sont séparés : une même histoire peut avoir plusieurs narrations, celle du catalogue et celles des proches. Les contenus suivent un cycle brouillon, relecture, publication, archive, avec une validation humaine, et chaque décision d'un parent est liée à la version qu'il a lue. Les narrations du catalogue sont produites en amont et nivelées au même volume : aucune synthèse vocale à l'écoute, et pas de saut de volume d'une histoire à l'autre au moment du coucher.",
+      difficulties:
+        "L'écoute est le produit : lecture en arrière-plan, écran verrouillé, interruptions, reprise. Ces comportements ont fait l'objet d'un prototype dédié avant la construction des écrans, pour choisir la bibliothèque audio et le format des fichiers. L'enregistrement depuis le navigateur a demandé un traitement serveur, car certains navigateurs produisent des fichiers sans durée exploitable. Et la conformité Google Play a imposé de retirer un SDK de paiement qui envoyait des identifiants d'appareil dès le lancement.",
+      security:
+        "Les enfants n'ont pas de compte : seuls les adultes se connectent. Tout est privé par défaut, rien n'est public, et chaque accès à une famille, un enfant, une histoire ou une narration est contrôlé côté serveur ; un proche ne voit que ce qui est partagé avec lui. Les emails de suivi ne contiennent que des titres, jamais le texte ni l'audio d'une histoire. Profils enfants, histoires, enregistrements et compte se suppriment à tout moment, sans publicité ni suivi publicitaire.",
+      learnings:
+        "Une application pour le coucher se juge à ce qu'elle s'interdit. Refuser les mécaniques d'engagement a simplifié chaque écran. Et la voix d'un proche, enregistrée avec ses hésitations, a plus de valeur pour un enfant qu'une voix parfaite : le produit doit la servir, pas la remplacer.",
+    },
   },
   {
     slug: "nativeprobe",
