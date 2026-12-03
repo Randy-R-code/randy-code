@@ -9,12 +9,17 @@ function GameScreenshotRail({ game, lang }: { game: Game; lang: "fr" | "en" }) {
       shots={game.screenshots.map((shot) => ({
         src: `/games/${game.slug}/screenshots/${lang}/${shot.file}`,
         alt: shot.caption[lang] ?? shot.caption.fr,
+        width: shot.width,
+        height: shot.height,
       }))}
     />
   );
 }
 
 export function GameScreenshots({ game }: { game: Game }) {
+  if (!game.languages.includes("en")) {
+    return <GameScreenshotRail game={game} lang="fr" />;
+  }
   return (
     <LBlock
       fr={<GameScreenshotRail game={game} lang="fr" />}

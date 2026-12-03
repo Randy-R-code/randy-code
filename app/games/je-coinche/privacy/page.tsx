@@ -52,7 +52,7 @@ export default function JeCoinchePrivacyPage() {
           </h1>
           <p className="mt-2 text-sm text-zinc-400">
             {game.name} · Mise à jour le{" "}
-            <time dateTime="2026-12-02">2 décembre 2026</time>
+            <time dateTime="2026-12-03">3 décembre 2026</time>
           </p>
         </header>
 
@@ -182,12 +182,27 @@ export default function JeCoinchePrivacyPage() {
               accès que sous forme agrégée, via la console développeur.
             </li>
           </ul>
+          <p>
+            Ces prestataires peuvent traiter des données en dehors de l&apos;Union
+            européenne, notamment aux États-Unis, dans le cadre des garanties
+            prévues par le RGPD.
+          </p>
+        </Block>
+
+        <Block title="Sauvegarde Android">
+          <p>
+            Le jeu désactive la sauvegarde Android : vos données ne sont pas
+            copiées dans votre compte Google. Le profil invité est lié à cet
+            appareil ; pour le retrouver sur un autre téléphone, utilisez «
+            Sauvegarder ma progression » avec votre adresse email.
+          </p>
         </Block>
 
         <Block title="Autorisations">
           <p>
-            Le jeu utilise la connexion Internet pour jouer en ligne, la
-            vibration pour le retour haptique et le réglage audio de
+            Le jeu utilise la connexion Internet pour jouer en ligne, l&apos;état
+            du réseau pour détecter une déconnexion, la vibration pour le retour
+            haptique et le réglage audio de
             l&apos;appareil pour les sons. Il n&apos;utilise ni la caméra, ni le
             micro, ni la localisation, ni les contacts, ni le stockage partagé
             de votre appareil.

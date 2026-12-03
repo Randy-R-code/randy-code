@@ -1,3 +1,4 @@
+import { GameScreenshots } from "@/components/games/game-screenshots";
 import { brand } from "@/lib/brand";
 import { gameStatusLabel, getGame } from "@/lib/games";
 import { buildVideoGameSchema } from "@/lib/json-ld";
@@ -150,6 +151,10 @@ export default function JeCoinchePage() {
             respectées et l&apos;ambiance d&apos;une vraie partie.
           </p>
         </div>
+
+        <Section title="Captures d'écran">
+          <GameScreenshots game={game} />
+        </Section>
 
         <Section title="Le principe">
           <ol className="grid gap-3 sm:grid-cols-2">

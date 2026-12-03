@@ -9,6 +9,21 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.18.1] — 2026-12-03
+
+### Added
+
+- **Je Coinche ! screenshots** — eight landscape screenshots in the game
+  page's gallery. The shared screenshot gallery now handles landscape images
+  alongside portrait ones.
+
+### Changed
+
+- The Je Coinche ! privacy policy is final: it now covers data transfers
+  outside the EU, the disabled Android backup and the network-state
+  permission. Its privacy and account-deletion pages are no longer marked as
+  under review or hidden from search engines.
+
 ## [1.18.0] — 2026-12-02
 
 ### Added

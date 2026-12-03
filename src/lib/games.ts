@@ -17,7 +17,12 @@ export interface Game {
   symbol: { src: string; alt: string };
   technologies: string[];
   banner: { src: string; width: number; height: number };
-  screenshots: { file: string; caption: Localized }[];
+  screenshots: {
+    file: string;
+    caption: Localized;
+    width?: number;
+    height?: number;
+  }[];
   stores: { googlePlay?: string; appStore?: string };
   privacyReviewed: boolean;
 }
@@ -122,9 +127,58 @@ export const games: Game[] = [
       width: 1933,
       height: 813,
     },
-    screenshots: [],
+    screenshots: [
+      {
+        file: "01-game.webp",
+        caption: { fr: "La coinche entre amis, comme au bistrot" },
+        width: 1280,
+        height: 720,
+      },
+      {
+        file: "02-bidding.webp",
+        caption: { fr: "Annonce, coinche, surcoinche !" },
+        width: 1280,
+        height: 720,
+      },
+      {
+        file: "03-reactions.webp",
+        caption: { fr: "Chambre tes adversaires en direct" },
+        width: 1280,
+        height: 720,
+      },
+      {
+        file: "04-lobby.webp",
+        caption: { fr: "Un code, 4 joueurs, c'est parti !" },
+        width: 1280,
+        height: 720,
+      },
+      {
+        file: "05-end-of-hand.webp",
+        caption: { fr: "Les points comptés pour toi" },
+        width: 1280,
+        height: 720,
+      },
+      {
+        file: "06-victory.webp",
+        caption: { fr: "Savoure la victoire" },
+        width: 1280,
+        height: 720,
+      },
+      {
+        file: "07-statistics.webp",
+        caption: { fr: "Suis tes progrès" },
+        width: 1280,
+        height: 720,
+      },
+      {
+        file: "08-home.webp",
+        caption: { fr: "Lance une partie en un instant" },
+        width: 1280,
+        height: 720,
+      },
+    ],
     stores: {},
-    privacyReviewed: false,
+    privacyReviewed: true,
   },
 ];
 
