@@ -5,6 +5,8 @@ export interface OpenSourceProject {
   href?: string;
   githubUrl: string;
   npmUrl?: string;
+  playStoreUrl?: string;
+  projectSlug?: string;
   articleSlug?: string;
 }
 
@@ -26,5 +28,15 @@ export const openSourceProjects: OpenSourceProject[] = [
     href: "https://cookie-checkup.vercel.app",
     githubUrl: "https://github.com/Randy-R-code/cookie-checkup",
     articleSlug: "construire-moins-de-projets-vraiment-utiles",
+  },
+  {
+    name: "NativeProbe",
+    description:
+      "Un playground mobile pour explorer et tester les capacités réelles d'un appareil : 13 sondes interactives (capteurs, réseau, biométrie, permissions...), sans compte, sans backend ni télémétrie.",
+    tags: ["React Native", "Expo", "Android"],
+    githubUrl: "https://github.com/Randy-R-code/nativeprobe",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.randycode.nativeprobe",
+    projectSlug: "nativeprobe",
   },
 ];

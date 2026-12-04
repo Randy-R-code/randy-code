@@ -175,7 +175,7 @@ export default async function ProjectPage({ params }: Props) {
             <ScreenshotRail
               label="Captures d'écran"
               shots={project.screenshots}
-              height={project.screenshotHeight ?? 1085}
+              height={1200}
             />
           </section>
         )}

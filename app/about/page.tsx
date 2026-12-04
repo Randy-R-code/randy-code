@@ -144,16 +144,21 @@ export default function AboutPage() {
             à travers des projets concrets dès le départ.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            Je travaille sur des applications web complètes — des sites vitrines
-            performants aux SaaS avec auth, facturation et IA intégrée. Mon
+            Je construis des applications complètes, web et mobiles — des sites
+            vitrines performants aux SaaS avec auth, facturation et IA intégrée,
+            jusqu&apos;aux apps React Native publiées sur Google Play. Mon
             approche : clarté du code, qualité de l&apos;expérience utilisateur,
             et livraison de valeur.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            En parallèle, je développe{" "}
-            <span className="font-medium text-zinc-200">Liflow</span> et une
-            collection d&apos;outils développeur open source, qui me permettent
-            de rester proche des contraintes réelles d&apos;un builder.
+            En parallèle, je développe mes propres produits —{" "}
+            <span className="font-medium text-zinc-200">Liflow</span>,{" "}
+            <span className="font-medium text-zinc-200">Flonexa</span>,{" "}
+            <span className="font-medium text-zinc-200">Kidarys</span> et{" "}
+            <span className="font-medium text-zinc-200">Nymelya</span> —, deux
+            jeux mobiles et une collection d&apos;outils développeur open
+            source, qui me permettent de rester proche des contraintes réelles
+            d&apos;un builder.
           </p>
         </div>
       </section>

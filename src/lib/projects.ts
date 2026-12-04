@@ -27,7 +27,6 @@ export interface Project {
   image?: string;
   logo?: { src: string; alt: string };
   screenshots?: { src: string; alt: string }[];
-  screenshotHeight?: number;
   openSource?: boolean;
   featured: boolean;
   caseStudy?: ProjectCaseStudy;
@@ -89,7 +88,7 @@ export const projects: Project[] = [
     projectUrl: "https://randy-code.dev/tools/infralens",
     logo: { src: "/infralens/brand/logo-symbol.png", alt: "" },
     openSource: true,
-    featured: true,
+    featured: false,
     relatedArticleSlug: "securiser-analyseur-url-contre-ssrf",
     caseStudy: {
       context:
@@ -132,7 +131,6 @@ export const projects: Project[] = [
     projectUrl: "https://flonexa.app",
     playStoreUrl: "https://play.google.com/store/apps/details?id=app.flonexa",
     privacyUrl: "https://flonexa.app/privacy",
-    screenshotHeight: 1200,
     screenshots: [
       {
         src: "/projects/flonexa/screenshots/flonexa-today.webp",
@@ -144,7 +142,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/flonexa/screenshots/flonexa-standings.webp",
-        alt: "Classement des pilotes de Formule 1 : points et favoris repérés par une étoile.",
+        alt: "Classement mondial ATP : points des joueurs et favoris repérés par une étoile.",
       },
       {
         src: "/projects/flonexa/screenshots/flonexa-favorites.webp",
@@ -196,27 +194,26 @@ export const projects: Project[] = [
     projectUrl: "https://kidarys.com",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.kidarys",
     privacyUrl: "https://kidarys.com/privacy",
-    screenshotHeight: 1202,
     screenshots: [
       {
         src: "/projects/kidarys/screenshots/kidarys-today.webp",
         alt: "Écran Aujourd'hui de Kidarys : une consigne importante et les moments prévus de la journée de l'enfant, à compléter.",
       },
       {
-        src: "/projects/kidarys/screenshots/kidarys-rhythm.webp",
-        alt: "Écran du rythme de la journée en mode sombre : repas, activité et sommeil prévus à heure fixe.",
-      },
-      {
         src: "/projects/kidarys/screenshots/kidarys-calendar.webp",
-        alt: "Calendrier des jours de garde du mois, avec les gardes prévues et les exceptions.",
+        alt: "Calendrier des jours de garde du mois, avec les gardes prévues et les gardes modifiées.",
       },
       {
         src: "/projects/kidarys/screenshots/kidarys-messages.webp",
-        alt: "Messagerie entre le parent et la personne qui garde l'enfant, en mode sombre.",
+        alt: "Messagerie entre le parent et la personne qui garde l'enfant.",
+      },
+      {
+        src: "/projects/kidarys/screenshots/kidarys-rhythm.webp",
+        alt: "Rythme habituel de la journée : repas, activité et sommeil prévus à heure fixe.",
       },
     ],
     logo: { src: "/projects/logos/kidarys.png", alt: "" },
-    featured: false,
+    featured: true,
     caseStudy: {
       context:
         "Quand on confie un enfant, la journée se raconte par morceaux : un message le midi, un mot sur un papier, un récit oral le soir. Les parents veulent savoir comment s'est passée la journée sans avoir à demander ; la personne qui garde n'a pas le temps de tout rédiger. Kidarys est né de cet écart.",
@@ -247,9 +244,9 @@ export const projects: Project[] = [
     problem:
       "Les enfants écoutent des histoires, mais rarement dans la voix de leurs grands-parents ou de leurs proches, surtout quand ils vivent loin, et les parents n'ont aucune garantie sur ce que leur enfant entend.",
     solution:
-      "Une application qui réunit un catalogue éditorial d'histoires, des histoires écrites et racontées par les proches, et une bibliothèque familiale privée, avec validation par les parents.",
+      "Une application du coucher qui réunit un catalogue d'histoires et les narrations des proches : grands-parents et famille enregistrent leur voix sur mobile ou dans un studio web, un parent valide chaque contribution, et l'enfant écoute sans écran, même téléphone verrouillé. Sans publicité ni lecture automatique sans fin.",
     result:
-      "Application Android disponible sur Google Play, avec un site web (nymelya.com).",
+      "Application Android disponible sur Google Play, accompagnée d'un site (nymelya.com) et d'un studio web où les proches écrivent et enregistrent leurs histoires.",
     technologies: [
       "React Native",
       "Expo",
@@ -260,7 +257,6 @@ export const projects: Project[] = [
     projectUrl: "https://nymelya.com",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.nymelya",
     privacyUrl: "https://nymelya.com/privacy",
-    screenshotHeight: 1075,
     screenshots: [
       {
         src: "/projects/nymelya/screenshots/nymelya-accueil.webp",
@@ -326,16 +322,16 @@ export const projects: Project[] = [
         alt: "Accueil de NativeProbe : la liste des 13 sondes, regroupées par appareil, capteurs et API système.",
       },
       {
-        src: "/projects/nativeprobe/screenshots/nativeprobe-magnetometer.webp",
-        alt: "Sonde Magnétomètre : mesures du champ magnétique X/Y/Z en direct, avec choix de la fréquence d'échantillonnage.",
+        src: "/projects/nativeprobe/screenshots/nativeprobe-network.webp",
+        alt: "Sonde Réseau : type de connexion, accessibilité d'Internet et journal d'événements en direct.",
       },
       {
         src: "/projects/nativeprobe/screenshots/nativeprobe-biometrics.webp",
         alt: "Sonde Biométrie : disponibilité matérielle, enrôlement et bouton de test d'authentification.",
       },
       {
-        src: "/projects/nativeprobe/screenshots/nativeprobe-network.webp",
-        alt: "Sonde Réseau : type de connexion, accessibilité d'Internet et journal d'événements en direct.",
+        src: "/projects/nativeprobe/screenshots/nativeprobe-magnetometer.webp",
+        alt: "Sonde Magnétomètre : mesures du champ magnétique X/Y/Z en direct, avec choix de la fréquence d'échantillonnage.",
       },
     ],
     openSource: true,

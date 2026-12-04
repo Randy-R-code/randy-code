@@ -40,11 +40,11 @@ const experiments = [
     title: "Game Development — Mobile",
     status: "Disponible",
     statusColor: brand.colors.blue[400],
-    tags: ["React Native", "Expo", "TypeScript"],
-    desc: "Exploration du développement de jeux mobiles à travers un premier projet complet : gameplay, progression, game feel, identité visuelle et publication sur les stores. Ce premier jeu est disponible sur Google Play et d'autres suivront.",
+    tags: ["React Native", "Expo", "Convex", "TypeScript"],
+    desc: "Exploration du développement de jeux mobiles, de la conception à la publication : gameplay, progression, game feel, identité visuelle et mise en ligne sur les stores. Deux jeux en sont nés : As It Should Be, un puzzle de logique disponible sur Google Play, et Je Coinche !, une belote coinchée multijoueur en ligne, bientôt disponible.",
     link: {
-      href: "/games/as-it-should-be",
-      label: "Découvrir As It Should Be",
+      href: "/games",
+      label: "Découvrir les jeux",
     },
   },
 ];
@@ -63,10 +63,10 @@ const radarItems = [
     tags: ["Agents", "Tools", "MCP", "Automation"],
   },
   {
-    title: "Architecture Web ↔ Mobile",
-    status: "À approfondir",
-    desc: "Explorer jusqu'où mutualiser backend, authentification, données et logique métier entre applications web et mobiles.",
-    tags: ["Expo", "Convex", "Auth", "Shared backend"],
+    title: "Publication iOS",
+    status: "À explorer",
+    desc: "Porter mes applications et mes jeux, aujourd'hui sur Android, vers l'App Store : signature, TestFlight et règles de review propres à Apple.",
+    tags: ["App Store", "TestFlight", "EAS", "Expo"],
   },
 ];
 

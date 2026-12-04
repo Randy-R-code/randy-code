@@ -12,9 +12,16 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Projects City — Randy Code",
   description:
-    "Projets réalisés par Randy Rimbault, développeur fullstack TypeScript. InfraLens, sites clients, applications sur mesure et projets open source.",
+    "Projets réalisés par Randy Rimbault, développeur fullstack TypeScript : applications web et mobiles publiées (Liflow, Flonexa, Kidarys, Nymelya), outils développeur, sites clients et projets open source.",
   alternates: { canonical: "/projects" },
 };
+
+const openSourceSlugs = new Set(
+  openSourceProjects.map((project) => project.projectSlug),
+);
+const listedProjects = projects.filter(
+  (project) => !openSourceSlugs.has(project.slug),
+);
 
 export default function ProjectsPage() {
   return (
@@ -26,7 +33,7 @@ export default function ProjectsPage() {
       icon="building2"
     >
       <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-        {projects.map((project) => {
+        {listedProjects.map((project) => {
           const cardColor =
             project.type === "tool"
               ? brand.colors.green[500]
@@ -254,7 +261,30 @@ export default function ProjectsPage() {
                       <ExternalLink size={10} />
                     </a>
                   )}
+                  {project.playStoreUrl && (
+                    <a
+                      href={project.playStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Voir ${project.name} sur Google Play`}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium"
+                      style={{ color: brand.colors.blue[400] }}
+                    >
+                      <PlayStoreIcon size={11} />
+                      Google Play
+                      <ExternalLink size={10} />
+                    </a>
+                  )}
                 </div>
+                {project.projectSlug && (
+                  <Link
+                    href={`/projects/${project.projectSlug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium"
+                    style={{ color: brand.colors.blue[400] }}
+                  >
+                    Détails et captures →
+                  </Link>
+                )}
                 {project.articleSlug && (
                   <Link
                     href={`/articles/${project.articleSlug}`}

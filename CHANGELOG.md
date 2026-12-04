@@ -9,6 +9,26 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.18.3] — 2026-12-04
+
+### Changed
+
+- **Uniform project screenshots** — the Flonexa, Kidarys, Nymelya and
+  NativeProbe galleries were recaptured on the same device and now share one
+  size, replacing the per-project heights.
+- Kidarys returns to the featured projects on the home page and article
+  footers, alongside Liflow, Flonexa and Nymelya. InfraLens leaves the
+  featured cards; it stays in the developer tools section.
+- NativeProbe moves from the main project grid to the Open Source section,
+  with its Google Play link and a link to its page and screenshots.
+- The Nymelya card now describes what the app actually does: relatives'
+  recorded voices, parent approval, screen-free listening and the web studio.
+- The about page, the home introduction and the projects page description now
+  cover mobile apps and the published products, not only web work.
+- Lab Zone: the game development experiment now covers both games and links
+  to the games page, and the radar swaps the web/mobile architecture item,
+  already in production, for iOS publishing.
+
 ## [1.18.2] — 2026-12-03
 
 ### Added

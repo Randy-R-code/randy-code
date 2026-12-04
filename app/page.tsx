@@ -37,10 +37,10 @@ export default function Home() {
           >
             <p className="max-w-2xl text-sm leading-relaxed text-zinc-300">
               Développeur fullstack TypeScript, je construis des applications
-              web complètes — du prototype au produit déployé. Avant le code,
-              plusieurs années sur le terrain (mécanique, électricité,
-              logistique) m&apos;ont appris à livrer des outils vraiment
-              utilisables, pas juste fonctionnels.
+              web et mobiles complètes, du backend jusqu&apos;à la publication
+              sur les stores. Avant le code, plusieurs années sur le terrain
+              (mécanique, électricité, logistique) m&apos;ont appris à livrer
+              des outils vraiment utilisables, pas juste fonctionnels.
             </p>
             <Link
               href="/about"
