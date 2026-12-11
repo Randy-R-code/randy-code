@@ -9,6 +9,14 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.18.4] — 2026-12-11
+
+### Changed
+
+- **Refreshed app screenshots** — the Nymelya, Kidarys, Flonexa and NativeProbe
+  galleries, the As It Should Be screenshots (French and English) and the Je
+  Coinche screenshots now show the current version of each app.
+
 ## [1.18.3] — 2026-12-04
 
 ### Changed
