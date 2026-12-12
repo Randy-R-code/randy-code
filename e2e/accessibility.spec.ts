@@ -17,26 +17,21 @@ for (const path of [
   test(`${path} has no serious/critical axe violations`, async ({ page }) => {
     await page.goto(path);
 
-    // Entrance animations fade content in; axe computes contrast on the
-    // rendered colors, so wait until the first heading is fully opaque.
+    // Entrance animations fade content in (staggered, so some elements sit at
+    // opacity 0 for a while before they start). axe computes contrast on the
+    // rendered colors, so wait until every animated element that holds text
+    // is fully opaque.
     await expect
-      .poll(() =>
-        page
-          .locator("h1")
-          .first()
-          .evaluate((el) => {
-            let opacity = 1;
-            for (
-              let node: Element | null = el;
-              node;
-              node = node.parentElement
-            ) {
-              opacity *= Number(getComputedStyle(node).opacity);
-            }
-            return opacity;
-          }),
+      .poll(
+        () =>
+          page.evaluate(() =>
+            [...document.querySelectorAll<HTMLElement>("[style*='opacity']")]
+              .filter((el) => el.textContent?.trim())
+              .every((el) => Number(getComputedStyle(el).opacity) === 1),
+          ),
+        { timeout: 15_000 },
       )
-      .toBe(1);
+      .toBe(true);
 
     const results = await new AxeBuilder({ page }).analyze();
     const severe = results.violations.filter((v) =>
