@@ -7,18 +7,35 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About Base — Randy Code",
   description:
-    "Randy Rimbault, développeur fullstack TypeScript. Parcours, vision, stack technique et contact.",
+    "Randy Rimbault, développeur fullstack TypeScript, web et mobile. Parcours, méthode, stack technique et contact.",
   alternates: { canonical: "/about" },
 };
 
 const stackTiers = [
   {
     label: "Principal",
-    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui"],
+    items: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "React Native",
+      "Expo",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
   },
   {
     label: "Backend et données",
-    items: ["Node.js", "Prisma", "PostgreSQL", "Neon", "Upstash", "Zod"],
+    items: [
+      "Node.js",
+      "Convex",
+      "TanStack Start",
+      "Prisma",
+      "PostgreSQL",
+      "Neon",
+      "Upstash",
+      "Zod",
+    ],
   },
   {
     label: "Produit et infrastructure",
@@ -33,8 +50,8 @@ const stackTiers = [
     ],
   },
   {
-    label: "Expérimentations",
-    items: ["OpenAI", "Mistral", "Anthropic"],
+    label: "Intelligence artificielle",
+    items: ["Anthropic (Claude Code)", "OpenAI (ChatGPT)", "Mistral AI"],
   },
 ];
 
@@ -52,7 +69,7 @@ const values = [
   {
     icon: Lightbulb,
     title: "Autonome",
-    desc: "Je prends des initiatives. Vous n'avez pas à tout spécifier — je sais ce qu'il faut faire.",
+    desc: "Je prends des initiatives et je pose les bonnes questions avant de coder : vous n'avez pas à tout spécifier.",
   },
 ];
 
@@ -62,7 +79,7 @@ const domains = [
     title: "Mécanique",
     tagline: "Diagnostic & précision",
     intro:
-      "La mécanique m'a appris à lire un problème avant d'agir, à comprendre les systèmes dans leur ensemble et à ne jamais négliger les détails. Travailler sur des véhicules haut de gamme, c'est accepter qu'il n'y a pas de place pour l'approximation.",
+      "La mécanique m'a appris à lire un problème avant d'agir et à comprendre un système dans son ensemble. Sur des véhicules haut de gamme, il n'y a pas de place pour l'approximation.",
     points: [
       "Diagnostic et réparation sur véhicules haut de gamme",
       "Respect strict des normes constructeur",
@@ -75,7 +92,7 @@ const domains = [
     title: "Électricité & installations",
     tagline: "Terrain & mise en œuvre",
     intro:
-      "Les travaux d'électricité et les installations terrain m'ont confronté aux contraintes du monde réel : les plans ne correspondent jamais exactement à ce qu'on trouve sur place. Ça forme une vraie capacité d'adaptation.",
+      "Les travaux d'électricité et les installations m'ont confronté au terrain : les plans ne correspondent jamais exactement à ce qu'on trouve sur place. Ça forme une vraie capacité d'adaptation.",
     points: [
       "Câblage, raccordement et mise en service",
       "Fabrication et installation d'enseignes lumineuses",
@@ -88,7 +105,7 @@ const domains = [
     title: "Logistique",
     tagline: "Flux & organisation",
     intro:
-      "La logistique et la gestion de stock m'ont apporté une vraie vision de l'organisation, des flux, des priorités et de l'importance des petits détails dans un système bien pensé. Aujourd'hui encore, ça influence ma façon de concevoir un projet ou une interface.",
+      "La logistique et la gestion de stock m'ont donné une vision de l'organisation, des flux et des priorités. Aujourd'hui encore, ça influence ma façon de concevoir un projet ou une interface.",
     points: [
       "Gestion complète d'entrepôt et optimisation des stocks",
       "Réception, stockage, expédition",
@@ -98,14 +115,14 @@ const domains = [
   },
   {
     icon: Code2,
-    title: "Développement web",
+    title: "Développement web & mobile",
     tagline: "Applications & produits",
     intro:
-      "Le développement web est venu compléter ce parcours de façon naturelle. Construire des outils utiles, comprendre les besoins réels, livrer quelque chose de fiable — c'est exactement ce que j'ai cherché à faire dans chaque poste avant ça.",
+      "Le développement est venu compléter ce parcours de façon naturelle : construire des outils utiles, comprendre les besoins réels et livrer quelque chose de fiable, sur le web comme sur mobile.",
     points: [
       "Formation autodidacte structurée depuis 2025",
-      "Applications fullstack TypeScript / Next.js",
-      "Projets SaaS de A à Z en autonomie complète",
+      "Applications web et mobiles (TypeScript, Next.js, React Native)",
+      "Produits livrés de A à Z, dont des applications publiées sur Google Play",
       "Veille technique et amélioration continue",
     ],
   },
@@ -116,7 +133,6 @@ const lessons = [
   "Les vrais problèmes sont souvent très concrets, pas théoriques",
   "La rigueur compte autant que la créativité",
   "Un système mal pensé crée vite des frictions inutiles",
-  "Ce qui est fiable et clair vaut souvent plus que ce qui est impressionnant",
 ];
 
 export default function AboutPage() {
@@ -124,7 +140,7 @@ export default function AboutPage() {
     <PageShell
       label="About Base"
       title="Randy Rimbault"
-      tagline="Développeur fullstack TypeScript. Je construis des produits qui fonctionnent."
+      tagline="Développeur fullstack TypeScript. Je construis des applications web et mobiles qui fonctionnent."
       color={brand.colors.blue[400]}
       icon="user"
     >
@@ -138,27 +154,37 @@ export default function AboutPage() {
           }}
         >
           <p className="text-sm leading-relaxed text-zinc-300">
-            Autodidacte en développement web, j&apos;ai appris à coder en
-            parallèle de mon activité professionnelle — en partant de
-            JavaScript/React, puis en me spécialisant sur TypeScript et Next.js
-            à travers des projets concrets dès le départ.
+            Autodidacte, j&apos;ai appris le développement web en parallèle de
+            mon activité professionnelle, en partant de JavaScript et React
+            avant de me spécialiser en TypeScript et Next.js à travers des
+            projets concrets.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            Je construis des applications complètes, web et mobiles — des sites
-            vitrines performants aux SaaS avec auth, facturation et IA intégrée,
-            jusqu&apos;aux apps React Native publiées sur Google Play. Mon
-            approche : clarté du code, qualité de l&apos;expérience utilisateur,
-            et livraison de valeur.
+            Je conçois des applications complètes, web et mobiles : des sites
+            vitrines aux produits avec authentification et IA intégrée,
+            jusqu&apos;aux applications React Native publiées sur Google Play.
+            Mon approche : clarté du code, qualité de l&apos;expérience et
+            valeur livrée.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            En parallèle, je développe mes propres produits —{" "}
+            En parallèle, je développe mes propres produits, dont{" "}
             <span className="font-medium text-zinc-200">Liflow</span>,{" "}
             <span className="font-medium text-zinc-200">Flonexa</span>,{" "}
             <span className="font-medium text-zinc-200">Kidarys</span> et{" "}
-            <span className="font-medium text-zinc-200">Nymelya</span> —, deux
-            jeux mobiles et une collection d&apos;outils développeur open
-            source, qui me permettent de rester proche des contraintes réelles
-            d&apos;un builder.
+            <span className="font-medium text-zinc-200">Nymelya</span>, deux
+            jeux mobiles, des outils développeur gratuits et des projets open
+            source. Ils me gardent proche des contraintes de quelqu&apos;un qui
+            construit, publie et maintient.
+          </p>
+          <p className="mt-4 text-xs text-zinc-400">
+            Retrouvez-les tous à{" "}
+            <Link
+              href="/projects"
+              className="font-medium uppercase tracking-widest transition-opacity hover:opacity-80"
+              style={{ color: brand.colors.blue[400] }}
+            >
+              Projects City →
+            </Link>
           </p>
         </div>
       </section>
@@ -204,19 +230,11 @@ export default function AboutPage() {
           }}
         >
           <p className="text-sm leading-relaxed text-zinc-300">
-            Avant de me tourner sérieusement vers le développement web,
-            j&apos;ai travaillé pendant plusieurs années dans des environnements
-            très concrets : mécanique automobile, fabrication, installation
-            électrique, logistique, gestion de stock et coordination de
-            production.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            J&apos;ai évolué dans des postes où il fallait être à la fois
-            autonome, rigoureux, adaptable — et capable de gérer des contraintes
-            réelles au quotidien. Avec le temps, j&apos;ai réalisé que cette
-            expérience terrain m&apos;a appris quelque chose de fondamental pour
-            le dev : un bon outil ne doit pas seulement être bien fait, il doit
-            surtout être{" "}
+            Avant le développement, j&apos;ai travaillé plusieurs années dans
+            des métiers concrets : mécanique automobile, fabrication et
+            installation électrique, logistique et gestion de stock. Ces postes
+            demandaient autonomie, rigueur et adaptation face à des contraintes
+            réelles, et m&apos;ont appris qu&apos;un bon outil doit être{" "}
             <span className="font-medium text-zinc-200">
               clair, fiable et réellement utile
             </span>

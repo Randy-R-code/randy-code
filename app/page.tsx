@@ -60,9 +60,16 @@ export default function Home() {
 
         {/* Projets phares */}
         <section className="mt-16">
-          <h2 className="mb-6 text-xl font-semibold text-white">
-            Projets phares
-          </h2>
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 className="text-xl font-semibold text-white">Projets phares</h2>
+            <Link
+              href="/projects"
+              className="shrink-0 text-xs font-medium transition-opacity hover:opacity-80"
+              style={{ color }}
+            >
+              Tous les projets →
+            </Link>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             {featuredProjects.map((project) => {
               const cardColor = project.type === "tool" ? toolsColor : color;

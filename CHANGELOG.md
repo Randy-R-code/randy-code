@@ -9,6 +9,18 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.3] — 2026-12-12
+
+### Changed
+
+- The about page covers web and mobile development, drops repeated
+  passages between the bio, the career domains and the lessons, and the
+  stack now lists React Native, Expo, Convex and TanStack Start. AI tools
+  are listed by name instead of as experiments.
+- The home page, the about page and the projects block at the end of
+  articles now link to the full projects list, since they only show the
+  featured projects.
+
 ## [1.19.2] — 2026-12-12
 
 ### Fixed

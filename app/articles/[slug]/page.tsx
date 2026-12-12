@@ -286,7 +286,16 @@ export default async function BlogPostPage({ params }: Props) {
             background: brand.colors.surface[2],
           }}
         >
-          <p className="mb-5 text-sm font-semibold text-white">Mes projets</p>
+          <div className="mb-5 flex items-center justify-between gap-4">
+            <p className="text-sm font-semibold text-white">Mes projets</p>
+            <Link
+              href="/projects"
+              className="shrink-0 text-xs font-medium transition-opacity hover:opacity-80"
+              style={{ color: brand.colors.blue[400] }}
+            >
+              Tous les projets →
+            </Link>
+          </div>
 
           <p className="mb-2 text-[11px] font-medium uppercase tracking-widest text-zinc-400">
             Produits
