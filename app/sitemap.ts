@@ -1,6 +1,7 @@
 import { getLastModified, posts } from "@/lib/blog";
 import { games } from "@/lib/games";
 import { projects } from "@/lib/projects";
+import { tools } from "@/lib/tools";
 import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://randy-code.dev";
@@ -9,55 +10,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${BASE_URL}/tools`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${BASE_URL}/lab`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${BASE_URL}/games`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${BASE_URL}/projects`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/about`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/contact`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/privacy`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/privacy/nativeprobe`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.4,
     },
@@ -80,7 +72,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${BASE_URL}/projects/${project.slug}`,
-    lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -88,7 +79,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const gameRoutes: MetadataRoute.Sitemap = games.flatMap((game) => [
     {
       url: `${BASE_URL}/games/${game.slug}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },
@@ -96,7 +86,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             url: `${BASE_URL}/games/${game.slug}/privacy`,
-            lastModified: new Date(),
             changeFrequency: "yearly" as const,
             priority: 0.4,
           },
@@ -106,76 +95,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const infralensRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${BASE_URL}/tools/infralens`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
       url: `${BASE_URL}/tools/infralens/compare`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/tools/infralens/docs`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/tools/infralens/privacy`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.4,
     },
   ];
 
-  const cronBuilderRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/tools/cron-builder`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-  ];
-
-  const apiStudioRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/tools/api-studio`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-  ];
-
-  const jsonStudioRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/tools/json-studio`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-  ];
-
-  const metalensRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/tools/metalens`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-  ];
+  const toolRoutes: MetadataRoute.Sitemap = tools.map((tool) => ({
+    url: `${BASE_URL}${tool.href}`,
+    changeFrequency: "monthly",
+    priority: tool.slug === "infralens" ? 0.7 : 0.6,
+  }));
 
   return [
     ...staticRoutes,
     ...articleRoutes,
     ...projectRoutes,
     ...gameRoutes,
+    ...toolRoutes,
     ...infralensRoutes,
-    ...apiStudioRoutes,
-    ...cronBuilderRoutes,
-    ...jsonStudioRoutes,
-    ...metalensRoutes,
   ];
 }

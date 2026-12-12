@@ -9,6 +9,18 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.2] — 2026-12-12
+
+### Fixed
+
+- The sitemap no longer stamps every page with the build date: only
+  articles and the article list carry a last-modified date, based on their
+  real publication or update date. Tool pages are now generated from the
+  tools registry.
+- The `llms.txt` description states that the tools are free and that
+  InfraLens is released under the MIT license, instead of calling all of
+  them open source.
+
 ## [1.19.1] — 2026-12-12
 
 ### Added

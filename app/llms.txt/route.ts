@@ -40,7 +40,7 @@ export async function GET() {
 
 > Développeur fullstack TypeScript. Sites vitrines, applications SaaS, apps mobiles, SEO local — des produits pensés pour être utiles et durables.
 
-Portfolio de Randy Rimbault : études de cas de projets (produits, clients, expérimentations), une collection d'outils développeur gratuits et open source, et des articles techniques en français sur le développement web.
+Portfolio de Randy Rimbault : études de cas de projets (produits, clients, expérimentations), une collection d'outils développeur gratuits (dont InfraLens, publié sous licence MIT), et des articles techniques en français sur le développement web.
 
 ## Outils
 ${toolLines}
