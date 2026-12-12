@@ -9,6 +9,22 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.7] — 2026-12-12
+
+### Security
+
+- Next.js is updated to 16.5.1, which fixes several published
+  vulnerabilities in 16.3.8 (remote code execution advisories in the image
+  optimization and `use cache` features, a Server Actions denial of
+  service, and cache and cookie disclosure issues). `undici`, `ip-address`
+  and `node-html-parser`, used by the outbound request protections, are
+  updated to their patched releases, along with React 19.3.1.
+
+### Added
+
+- Dependabot now checks npm dependencies and GitHub Actions weekly, grouping
+  minor and patch updates.
+
 ## [1.19.6] — 2026-12-12
 
 ### Fixed
