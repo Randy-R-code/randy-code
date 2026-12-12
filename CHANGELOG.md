@@ -9,6 +9,16 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.8] — 2026-12-12
+
+### Changed
+
+- The test tooling is updated (`vitest` 4.1.12, with `vite` pinned as an
+  explicit dev dependency at 8.4.2 to pick up its security fixes).
+- `shadcn` moves to the development dependencies: only its stylesheet is
+  used, at build time, so its own dependency tree no longer counts as
+  production code in security scans.
+
 ## [1.19.7] — 2026-12-12
 
 ### Security
