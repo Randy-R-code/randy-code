@@ -1,6 +1,6 @@
+import { ProjectLogo } from "@/components/project-logo";
 import { brand } from "@/lib/brand";
 import { type Game, gameStatusLabel } from "@/lib/games";
-import Image from "next/image";
 import Link from "next/link";
 
 const color = brand.colors.violet[400];
@@ -14,23 +14,21 @@ export function GameCard({ game }: { game: Game }) {
         background: brand.colors.surface[2],
       }}
     >
-      <div className="mb-3 flex items-center gap-2">
-        <Image
-          src={game.symbol.src}
-          alt={game.symbol.alt}
-          width={24}
-          height={24}
-          className="h-6 w-6 rounded-md"
-        />
-        <span
-          className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
-          style={{ backgroundColor: `${color}18`, color }}
-        >
-          {gameStatusLabel(game.status).fr}
-        </span>
+      <div className="flex items-start gap-4">
+        <ProjectLogo logo={game.symbol} size={56} color={color} />
+        <div className="min-w-0 flex-1">
+          <h3 className="text-lg font-bold leading-tight text-white">
+            {game.name}
+          </h3>
+          <span
+            className="mt-2 inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
+            style={{ backgroundColor: `${color}18`, color }}
+          >
+            {gameStatusLabel(game.status).fr}
+          </span>
+        </div>
       </div>
-      <h3 className="text-lg font-bold text-white">{game.name}</h3>
-      <p className="mt-2 flex-1 text-sm text-zinc-400">{game.summary.fr}</p>
+      <p className="mt-4 flex-1 text-sm text-zinc-400">{game.summary.fr}</p>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {game.technologies.map((tech) => (
           <span

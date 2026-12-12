@@ -25,7 +25,7 @@ export interface Project {
   repositoryUrl?: string;
   privacyUrl?: string;
   image?: string;
-  logo?: { src: string; alt: string };
+  logo?: { src: string; alt: string; padded?: boolean };
   screenshots?: { src: string; alt: string }[];
   openSource?: boolean;
   featured: boolean;
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     result: "Outil utilisé au quotidien, intégré nativement à Randy Code.",
     technologies: ["Next.js", "TypeScript", "Node.js", "Vercel"],
     projectUrl: "https://randy-code.dev/tools/infralens",
-    logo: { src: "/infralens/brand/logo-symbol.png", alt: "" },
+    logo: { src: "/infralens/brand/logo-symbol.png", alt: "", padded: true },
     openSource: true,
     featured: false,
     relatedArticleSlug: "securiser-analyseur-url-contre-ssrf",
@@ -102,6 +102,8 @@ export const projects: Project[] = [
         "Next.js 16 (App Router), TypeScript strict. Chaque check est un module indépendant et testable implémentant une interface commune, exécuté via Server Action avec un timeout de 8 secondes — l'échec d'un check n'interrompt pas les autres. Résolution DNS native (Node.js dns/promises) avec cache en mémoire, extraction de liens via Cheerio, lookup IP/ASN optionnel via ipapi.co. Interface en Tailwind CSS et shadcn/ui.",
       technicalChoices:
         "Scoring pondéré par catégorie (45 points HTTP & Sécurité, 14 Réseau & DNS, 17 Métadonnées & Stack, 13 Signaux de performance, 11 Structure du site ; Infrastructure est informationnelle, poids 0), avec des multiplicateurs de statut (100% du poids si OK, 60% si Warning, 0% si Error) — transparent plutôt que boîte noire. Rate limiting par IP via Upstash (5 requêtes/minute, 30/heure) pour protéger le service et les résolveurs DNS.",
+      difficulties:
+        "Deux points ont demandé le plus de rigueur. D'abord la protection contre le SSRF : valider une adresse une seule fois ne suffit pas, il a fallu épingler la connexion sur l'IP validée, revalider chaque redirection et prouver par des tests que le blocage se déclenche avant tout appel réseau. Ensuite un piège Node peu documenté : un dispatcher construit avec le paquet undici n'est pas compatible avec le fetch global de Node, il faut utiliser le fetch d'undici de bout en bout.",
       security:
         "Analyse passive uniquement, aucune exploitation ni scan intrusif. Pas de compte utilisateur ; l'IP n'est utilisée que comme clé de rate limiting (Upstash), jamais comme donnée de suivi. Historique stocké uniquement en local, pas de backend de stockage.",
       learnings:
@@ -120,7 +122,7 @@ export const projects: Project[] = [
     solution:
       "Application qui centralise calendrier en direct, classements ATP/WTA et F1, et actus résumées par IA toujours reliées à leur source originale, personnalisées selon les favoris (joueurs, écuries).",
     result:
-      "Application gratuite, disponible sur le web (flonexa.app) et sur Android via Google Play.",
+      "Application gratuite, disponible sur le web (flonexa.app) et sur mobile (Android).",
     technologies: [
       "TanStack Start",
       "React",
@@ -183,7 +185,7 @@ export const projects: Project[] = [
     solution:
       "Une expérience centrée sur l'enfant, avec une interface pour les parents et une pour la personne en charge de la garde : un fil du jour où le prévu et le réel vivent ensemble, un calendrier des jours de garde, des messages et des photos. Mobile et web sont synchronisés, sur une architecture qui gère les familles et leurs membres.",
     result:
-      "Application disponible en français et en anglais, sur le web (kidarys.com) et sur Android via Google Play.",
+      "Application disponible en français et en anglais, sur le web (kidarys.com) et sur mobile (Android).",
     technologies: [
       "React Native",
       "Expo",
@@ -246,7 +248,7 @@ export const projects: Project[] = [
     solution:
       "Une application du coucher qui réunit un catalogue d'histoires et les narrations des proches : grands-parents et famille enregistrent leur voix sur mobile ou dans un studio web, un parent valide chaque contribution, et l'enfant écoute sans écran, même téléphone verrouillé. Sans publicité ni lecture automatique sans fin.",
     result:
-      "Application Android disponible sur Google Play, accompagnée d'un site (nymelya.com) et d'un studio web où les proches écrivent et enregistrent leurs histoires.",
+      "Application mobile (Android) accompagnée d'un site (nymelya.com) et d'un studio web où les proches écrivent et enregistrent leurs histoires.",
     technologies: [
       "React Native",
       "Expo",

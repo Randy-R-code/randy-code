@@ -1,18 +1,18 @@
 import { GitHubIcon } from "@/components/github-icon";
 import { PageShell } from "@/components/layout/page-shell";
 import { PlayStoreIcon } from "@/components/play-store-icon";
+import { ProjectLogo } from "@/components/project-logo";
 import { brand } from "@/lib/brand";
 import { openSourceProjects } from "@/lib/open-source";
 import { projects, statusLabel } from "@/lib/projects";
 import { ExternalLink, Package, Wrench } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Projects City — Randy Code",
   description:
-    "Projets réalisés par Randy Rimbault, développeur fullstack TypeScript : applications web et mobiles publiées (Liflow, Flonexa, Kidarys, Nymelya), outils développeur, sites clients et projets open source.",
+    "Projets de Randy Rimbault, développeur fullstack TypeScript : applications web et mobiles (Liflow, Flonexa, Kidarys, Nymelya), outils, sites clients et open source.",
   alternates: { canonical: "/projects" },
 };
 
@@ -47,43 +47,49 @@ export default function ProjectsPage() {
                 background: brand.colors.surface[2],
               }}
             >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  {project.logo && (
-                    <Image
-                      src={project.logo.src}
-                      alt={project.logo.alt}
-                      width={24}
-                      height={24}
-                      className="h-6 w-6"
-                    />
-                  )}
-                  <span
-                    className="inline-block rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
-                    style={{
-                      backgroundColor: `${cardColor}18`,
-                      color: cardColor,
-                    }}
-                  >
-                    {statusLabel(project.status)}
-                  </span>
-                  {project.openSource && (
-                    <span
-                      className="inline-block rounded-md px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap uppercase tracking-wider text-zinc-300"
-                      style={{ background: brand.colors.surface[3] }}
-                    >
-                      <span className="xs:hidden">OSS</span>
-                      <span className="hidden xs:inline">Open Source</span>
-                    </span>
-                  )}
-                </div>
-                {project.type === "tool" && (
-                  <Wrench
-                    size={16}
-                    aria-hidden="true"
-                    style={{ color: cardColor }}
+              <div className="flex items-start gap-4">
+                {project.logo && (
+                  <ProjectLogo
+                    logo={project.logo}
+                    size={56}
+                    color={cardColor}
                   />
                 )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <h2 className="text-lg font-semibold leading-tight text-white">
+                      {project.name}
+                    </h2>
+                    {project.type === "tool" && (
+                      <Wrench
+                        size={16}
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0"
+                        style={{ color: cardColor }}
+                      />
+                    )}
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <span
+                      className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
+                      style={{
+                        backgroundColor: `${cardColor}18`,
+                        color: cardColor,
+                      }}
+                    >
+                      {statusLabel(project.status)}
+                    </span>
+                    {project.openSource && (
+                      <span
+                        className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap uppercase tracking-wider text-zinc-300"
+                        style={{ background: brand.colors.surface[3] }}
+                      >
+                        <span className="xs:hidden">OSS</span>
+                        <span className="hidden xs:inline">Open Source</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
               </div>
 
               <div className="flex flex-wrap content-start gap-1.5 lg:min-h-11">
@@ -100,10 +106,6 @@ export default function ProjectsPage() {
                   </span>
                 ))}
               </div>
-
-              <h2 className="text-base font-semibold text-white">
-                {project.name}
-              </h2>
 
               <div className="flex flex-col gap-2.5 text-sm">
                 <div>

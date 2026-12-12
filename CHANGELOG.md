@@ -9,6 +9,28 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.20.0] — 2026-12-12
+
+### Changed
+
+- **Bigger project, game and tool logos** — the project, game and tool cards
+  now show the logo or icon in a 56 px tile next to the name, and the project
+  pages at 72 px. A bare symbol such as InfraLens' sits on a tinted tile, and
+  the game cards use the full-resolution app icons. The project screenshots
+  now appear right under the title of each project page.
+- Page descriptions are rewritten for search results (10 pages: games,
+  projects, NativeProbe privacy, both game pages, API Studio, JSON Studio and
+  three InfraLens pages).
+- The home page introduction no longer repeats itself: the eyebrow now shows
+  the author's name and the subtitle speaks of web and mobile.
+- Copy that foregrounded Google Play now speaks of mobile and the stores (home,
+  about, games, project cards), keeping the store links and the privacy pages
+  as they were.
+- The InfraLens case study gains a "Difficulties" section (SSRF protection and
+  the `undici`/`fetch` pitfall).
+- The Lab Zone card about the personal AI assistant now presents Hermes
+  Agent, which replaced OpenClaw.
+
 ## [1.19.9] — 2026-12-12
 
 ### Changed

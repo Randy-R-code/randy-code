@@ -24,7 +24,8 @@ const CATEGORY_ORDER: CheckCategory[] = [
 
 export const metadata = {
   title: "Documentation — InfraLens",
-  description: "Learn how InfraLens checks work and what each result means",
+  description:
+    "Learn how InfraLens checks work and what each result means: DNS, TLS, security headers, metadata and performance signals, with how to act on them.",
   alternates: { canonical: "/tools/infralens/docs" },
 };
 

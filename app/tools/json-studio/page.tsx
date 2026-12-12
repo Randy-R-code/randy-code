@@ -33,7 +33,7 @@ const ABOUT_ITEMS = [
 export const metadata: Metadata = {
   title: "JSON Studio — Randy Code",
   description:
-    "Format, validate, minify and inspect JSON directly in your browser.",
+    "Format, validate, minify and explore JSON directly in your browser, with an editor, a tree view and useful statistics. Free, no account needed.",
   alternates: { canonical: "/tools/json-studio" },
 };
 

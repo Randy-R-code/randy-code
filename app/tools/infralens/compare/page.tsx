@@ -4,7 +4,8 @@ import { LocalNav } from "@infralens-components/local-nav";
 
 export const metadata = {
   title: "Compare reports — InfraLens",
-  description: "Compare two InfraLens JSON exports, entirely in your browser.",
+  description:
+    "Compare two InfraLens JSON exports entirely in your browser: see the score difference and which checks improved or changed between two analyses.",
   alternates: { canonical: "/tools/infralens/compare" },
 };
 

@@ -69,7 +69,7 @@ const post: PostData = {
 
 <h2>Aujourd'hui, plusieurs IA ont des rôles différents</h2>
 <p>Je n'utilise pas un seul outil pour tout faire. ChatGPT me sert principalement pour toute la partie élaboration. C'est là que je réfléchis à un projet, challenge une idée, travaille l'UX, compare des solutions, construis une architecture ou transforme une discussion en spécification suffisamment précise pour passer à l'implémentation.</p>
-<p>Pour le code, j'utilise principalement <strong>Claude Code et Codex</strong>. À ce stade, ils peuvent prendre en charge pratiquement toute l'implémentation à partir du cadre défini en amont. Mon rôle consiste ensuite davantage à tester, observer le résultat, vérifier les changements et corriger la direction lorsque c'est nécessaire. J'utilise également <strong>OpenClaw avec Codex</strong> pour certaines petites corrections lorsque je ne suis pas devant mon Mac.</p>
+<p>Pour le code, j'utilise principalement <strong>Claude Code et Codex</strong>. À ce stade, ils peuvent prendre en charge pratiquement toute l'implémentation à partir du cadre défini en amont. Mon rôle consiste ensuite davantage à tester, observer le résultat, vérifier les changements et corriger la direction lorsque c'est nécessaire. J'utilisais également <strong>OpenClaw avec Codex</strong> pour certaines petites corrections lorsque je n'étais pas devant mon Mac ; <strong>Hermes Agent</strong> l'a depuis remplacé.</p>
 <p>Ce qui m'intéresse finalement n'est pas tellement de savoir quel outil peut remplacer tous les autres. Je préfère avoir plusieurs outils avec des responsabilités différentes dans un même workflow.</p>
 
 <h2>Le gain le plus important n'est pas la vitesse</h2>

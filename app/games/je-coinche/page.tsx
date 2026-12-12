@@ -14,12 +14,12 @@ const color = game?.accent ?? "#F2B544";
 export const metadata: Metadata = {
   title: "Je Coinche ! — Belote coinchée en ligne | Randy Code",
   description:
-    "Je Coinche ! est une belote coinchée multijoueur en ligne : quatre joueurs, deux équipes, des salons privés accessibles par un code. Sans inscription obligatoire, sans publicité. Bientôt sur Google Play.",
+    "Je Coinche !, belote coinchée multijoueur en ligne : quatre joueurs, deux équipes, salons privés par code. Sans inscription obligatoire, sans publicité.",
   alternates: { canonical: "/games/je-coinche" },
   openGraph: {
     title: "Je Coinche ! — Belote coinchée en ligne",
     description:
-      "La coinche entre amis, où que vous soyez. Un jeu de cartes multijoueur en français, bientôt sur Google Play.",
+      "La coinche entre amis, où que vous soyez. Un jeu de cartes multijoueur en français, bientôt sur mobile.",
     url: "/games/je-coinche",
     type: "website",
   },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Je Coinche ! — Belote coinchée en ligne",
     description:
-      "La coinche entre amis, où que vous soyez. Un jeu de cartes multijoueur en français, bientôt sur Google Play.",
+      "La coinche entre amis, où que vous soyez. Un jeu de cartes multijoueur en français, bientôt sur mobile.",
   },
 };
 

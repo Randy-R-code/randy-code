@@ -3,6 +3,7 @@ import { GitHubIcon } from "@/components/github-icon";
 import { HeroText } from "@/components/hero-text";
 import { WorldMap } from "@/components/map/world-map";
 import { PlayStoreIcon } from "@/components/play-store-icon";
+import { ProjectLogo } from "@/components/project-logo";
 import { posts } from "@/lib/blog";
 import { getCategoryLabel } from "@/lib/blog-meta";
 import { brand } from "@/lib/brand";
@@ -42,11 +43,10 @@ export default function Home() {
             }}
           >
             <p className="max-w-2xl text-sm leading-relaxed text-zinc-300">
-              Développeur fullstack TypeScript, je construis des applications
-              web et mobiles complètes, du backend jusqu&apos;à la publication
-              sur les stores. Avant le code, plusieurs années sur le terrain
-              (mécanique, électricité, logistique) m&apos;ont appris à livrer
-              des outils vraiment utilisables, pas juste fonctionnels.
+              Je construis des applications complètes, du backend jusqu&apos;à
+              la publication sur les stores. Avant le code, plusieurs années sur
+              le terrain (mécanique, électricité, logistique) m&apos;ont appris
+              à livrer des outils vraiment utilisables, pas juste fonctionnels.
             </p>
             <Link
               href="/about"
@@ -82,47 +82,52 @@ export default function Home() {
                     background: brand.colors.surface[2],
                   }}
                 >
-                  <div className="mb-3 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      {project.logo && (
-                        <Image
-                          src={project.logo.src}
-                          alt={project.logo.alt}
-                          width={24}
-                          height={24}
-                          className="h-6 w-6"
-                        />
-                      )}
-                      <span
-                        className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
-                        style={{
-                          backgroundColor: `${cardColor}18`,
-                          color: cardColor,
-                        }}
-                      >
-                        {statusLabel(project.status)}
-                      </span>
-                      {project.openSource && (
-                        <span
-                          className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap uppercase tracking-wider text-zinc-300"
-                          style={{ background: brand.colors.surface[3] }}
-                        >
-                          <span className="xs:hidden">OSS</span>
-                          <span className="hidden xs:inline">Open Source</span>
-                        </span>
-                      )}
-                    </div>
-                    {project.type === "tool" && (
-                      <Wrench
-                        size={16}
-                        aria-hidden="true"
-                        style={{ color: cardColor }}
+                  <div className="flex items-start gap-4">
+                    {project.logo && (
+                      <ProjectLogo
+                        logo={project.logo}
+                        size={56}
+                        color={cardColor}
                       />
                     )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="text-lg font-bold leading-tight text-white">
+                          {project.name}
+                        </h3>
+                        {project.type === "tool" && (
+                          <Wrench
+                            size={16}
+                            aria-hidden="true"
+                            className="mt-0.5 shrink-0"
+                            style={{ color: cardColor }}
+                          />
+                        )}
+                      </div>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span
+                          className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
+                          style={{
+                            backgroundColor: `${cardColor}18`,
+                            color: cardColor,
+                          }}
+                        >
+                          {statusLabel(project.status)}
+                        </span>
+                        {project.openSource && (
+                          <span
+                            className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap uppercase tracking-wider text-zinc-300"
+                            style={{ background: brand.colors.surface[3] }}
+                          >
+                            <span className="xs:hidden">OSS</span>
+                            <span className="hidden xs:inline">
+                              Open Source
+                            </span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-lg font-bold text-white">
-                    {project.name}
-                  </h3>
                   <p className="mt-2 flex-1 text-sm text-zinc-400">
                     {project.tagline}
                   </p>

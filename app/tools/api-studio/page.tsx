@@ -43,7 +43,7 @@ const ABOUT_ITEMS = [
 export const metadata: Metadata = {
   title: "API Studio — Randy Code",
   description:
-    "Build, send, receive, and inspect HTTP requests directly from your browser. A focused request client and webhook inspector with local history and instant fetch/curl code generation.",
+    "Build, send and inspect HTTP requests from your browser, or capture real webhooks on a temporary URL. Local history and fetch/curl code generation.",
   alternates: { canonical: "/tools/api-studio" },
 };
 

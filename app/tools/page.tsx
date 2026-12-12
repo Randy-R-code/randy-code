@@ -1,4 +1,5 @@
 import { PageShell } from "@/components/layout/page-shell";
+import { IconTile, ProjectLogo } from "@/components/project-logo";
 import { brand } from "@/lib/brand";
 import {
   TOOL_CATEGORY_LABELS,
@@ -7,7 +8,6 @@ import {
   type ToolEntry,
 } from "@/lib/tools";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -28,43 +28,39 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
         background: brand.colors.surface[2],
       }}
     >
-      <div
-        className={`mb-4 flex items-center ${tool.logo || tool.icon ? "justify-between" : "justify-end"}`}
-      >
-        {tool.logo && (
-          <div className="flex items-center gap-2">
-            <Image
-              src={tool.logo.src}
-              alt={tool.logo.alt}
-              width={24}
-              height={24}
-              className="h-6 w-6"
-            />
-            <span className="sr-only">{tool.name}</span>
-          </div>
-        )}
-        {tool.icon && (
-          <div className="flex items-center gap-2">
+      <div className="flex items-start gap-4">
+        {tool.logo ? (
+          <ProjectLogo
+            logo={{ ...tool.logo, padded: true }}
+            size={56}
+            color={brand.colors.green[500]}
+          />
+        ) : tool.icon ? (
+          <IconTile size={56} color={brand.colors.green[500]}>
             <tool.icon
-              className="h-5 w-5"
+              aria-hidden="true"
+              className="h-7 w-7"
               style={{ color: brand.colors.green[500] }}
             />
-            <span className="sr-only">{tool.name}</span>
-          </div>
-        )}
-        <span
-          className="inline-block rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
-          style={{
-            backgroundColor: `${brand.colors.green[500]}18`,
-            color: brand.colors.green[500],
-          }}
-        >
-          {tool.status}
-        </span>
+          </IconTile>
+        ) : null}
+        <div className="min-w-0 flex-1">
+          <h2 className="text-xl font-bold leading-tight text-foreground">
+            {tool.name}
+          </h2>
+          <span
+            className="mt-2 inline-block rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
+            style={{
+              backgroundColor: `${brand.colors.green[500]}18`,
+              color: brand.colors.green[500],
+            }}
+          >
+            {tool.status}
+          </span>
+        </div>
       </div>
 
-      <h2 className="text-2xl font-bold text-foreground">{tool.name}</h2>
-      <p className="mt-2 max-w-lg text-sm text-muted-foreground">
+      <p className="mt-4 max-w-lg text-sm text-muted-foreground">
         {tool.description}
       </p>
       <p className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 text-xs text-muted-foreground">

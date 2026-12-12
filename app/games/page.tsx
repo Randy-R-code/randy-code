@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Games Arcade — Randy Code",
   description:
-    "Les jeux mobiles indépendants de Randy Code. As It Should Be, un puzzle tactile de logique et de réactions en chaîne, est disponible sur Google Play. Je Coinche !, une belote coinchée multijoueur en ligne, arrive bientôt.",
+    "Les jeux mobiles de Randy Code : As It Should Be, un puzzle de logique disponible sur mobile, et Je Coinche !, une belote coinchée multijoueur à venir.",
   alternates: { canonical: "/games" },
 };
 
@@ -18,7 +18,7 @@ export default function GamesPage() {
     <PageShell
       label="Games Arcade"
       title="Jeux mobiles"
-      tagline="Des jeux indépendants, pensés et développés de A à Z. Le premier est disponible sur Google Play, le deuxième arrive bientôt."
+      tagline="Des jeux indépendants, pensés et développés de A à Z. Le premier est disponible sur mobile, le deuxième arrive bientôt."
       color={color}
       icon="gamepad"
     >

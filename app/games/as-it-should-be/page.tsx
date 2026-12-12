@@ -20,12 +20,12 @@ const color = brand.colors.violet[400];
 export const metadata: Metadata = {
   title: "As It Should Be — Puzzle mobile | Randy Code",
   description:
-    "As It Should Be est un jeu de réflexion mobile : guidez des billes à travers des mécanismes en plaçant les bonnes pièces. 200 puzzles, 8 mondes, sans publicité. Disponible sur Google Play.",
+    "As It Should Be est un jeu de réflexion mobile : guidez des billes à travers des mécanismes en plaçant les bonnes pièces. 200 puzzles, 8 mondes, sans publicité.",
   alternates: { canonical: "/games/as-it-should-be" },
   openGraph: {
     title: "As It Should Be — Puzzle mobile",
     description:
-      "Placer les pièces, lancer la réaction. Un puzzle tactile de logique, disponible sur Google Play.",
+      "Placer les pièces, lancer la réaction. Un puzzle tactile de logique pour mobile.",
     url: "/games/as-it-should-be",
     type: "website",
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "As It Should Be — Puzzle mobile",
     description:
-      "Placer les pièces, lancer la réaction. Un puzzle tactile de logique, disponible sur Google Play.",
+      "Placer les pièces, lancer la réaction. Un puzzle tactile de logique pour mobile.",
   },
 };
 

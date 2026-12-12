@@ -2,11 +2,10 @@ import { GitHubIcon } from "@/components/github-icon";
 import Link from "next/link";
 
 const heroContent = {
-  eyebrow: "Développeur TypeScript",
+  eyebrow: "Randy Rimbault",
   headline:
     "Développeur TypeScript, je construis des applications web, mobiles et des outils métier pensés pour des usages réels.",
-  tagline:
-    "TypeScript, React et React Native — du prototype au produit déployé.",
+  tagline: "Du prototype au produit publié, sur le web comme sur mobile.",
 };
 
 export function HeroText() {

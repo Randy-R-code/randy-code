@@ -13,7 +13,7 @@ const color = brand.colors.blue[400];
 export const metadata: Metadata = {
   title: "Confidentialité — NativeProbe | Randy Code",
   description:
-    "Politique de confidentialité de NativeProbe : aucune donnée envoyée au développeur, permissions utilisées uniquement pour les démonstrations, rapport de capacités partagé uniquement à votre initiative.",
+    "Confidentialité de NativeProbe : aucune donnée envoyée au développeur, permissions utilisées uniquement pour les démonstrations, rapport partagé à votre initiative.",
   alternates: { canonical: "/privacy/nativeprobe" },
 };
 

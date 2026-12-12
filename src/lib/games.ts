@@ -44,7 +44,7 @@ export const games: Game[] = [
     genre: { fr: "Puzzle de logique", en: "Logic puzzle" },
     worlds: 8,
     levelsPerWorld: 25,
-    symbol: { src: "/games/as-it-should-be/symbol.png", alt: "" },
+    symbol: { src: "/games/as-it-should-be/icon.png", alt: "" },
     technologies: ["React Native", "Expo", "TypeScript"],
     banner: {
       src: "/games/as-it-should-be/banner.jpg",
@@ -120,7 +120,7 @@ export const games: Game[] = [
       fr: "La belote coinchée en ligne : quatre joueurs, deux équipes, un salon privé accessible par un code. Sans inscription obligatoire, sans publicité.",
     },
     genre: { fr: "Jeu de cartes multijoueur" },
-    symbol: { src: "/games/je-coinche/symbol.png", alt: "" },
+    symbol: { src: "/games/je-coinche/icon.png", alt: "" },
     technologies: ["React Native", "Expo", "Convex", "TypeScript"],
     banner: {
       src: "/games/je-coinche/banner.jpg",

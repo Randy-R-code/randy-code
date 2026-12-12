@@ -122,7 +122,7 @@ const domains = [
     points: [
       "Formation autodidacte structurée depuis 2025",
       "Applications web et mobiles (TypeScript, Next.js, React Native)",
-      "Produits livrés de A à Z, dont des applications publiées sur Google Play",
+      "Produits web et mobiles livrés de A à Z, publiés sur le web et sur les stores",
       "Veille technique et amélioration continue",
     ],
   },
@@ -162,9 +162,9 @@ export default function AboutPage() {
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
             Je conçois des applications complètes, web et mobiles : des sites
             vitrines aux produits avec authentification et IA intégrée,
-            jusqu&apos;aux applications React Native publiées sur Google Play.
-            Mon approche : clarté du code, qualité de l&apos;expérience et
-            valeur livrée.
+            jusqu&apos;aux applications mobiles React Native publiées sur les
+            stores. Mon approche : clarté du code, qualité de l&apos;expérience
+            et valeur livrée.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
             En parallèle, je développe mes propres produits, dont{" "}

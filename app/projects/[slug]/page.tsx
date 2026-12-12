@@ -1,12 +1,12 @@
 import { GitHubIcon } from "@/components/github-icon";
 import { PlayStoreIcon } from "@/components/play-store-icon";
+import { ProjectLogo } from "@/components/project-logo";
 import { ScreenshotRail } from "@/components/screenshot-rail";
 import { brand } from "@/lib/brand";
 import { buildSoftwareApplicationSchema } from "@/lib/json-ld";
 import { getProject, projects, statusLabel } from "@/lib/projects";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -81,40 +81,46 @@ export default async function ProjectPage({ params }: Props) {
         </Link>
 
         {/* Hero */}
-        <header className="mb-10">
-          <div className="mb-3 flex items-center gap-2">
-            {project.logo && (
-              <Image
-                src={project.logo.src}
-                alt={project.logo.alt}
-                width={24}
-                height={24}
-                className="h-6 w-6"
-              />
-            )}
-            <span
-              className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
-              style={{ backgroundColor: `${color}18`, color }}
-            >
-              {statusLabel(project.status)}
-            </span>
-            {project.openSource && (
+        <header className="mb-8 flex items-start gap-5">
+          {project.logo && (
+            <ProjectLogo logo={project.logo} size={72} color={color} />
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
               <span
-                className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap uppercase tracking-wider text-zinc-300"
-                style={{ background: brand.colors.surface[3] }}
+                className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider"
+                style={{ backgroundColor: `${color}18`, color }}
               >
-                <span className="xs:hidden">OSS</span>
-                <span className="hidden xs:inline">Open Source</span>
+                {statusLabel(project.status)}
               </span>
-            )}
+              {project.openSource && (
+                <span
+                  className="inline-block w-fit rounded-md px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap uppercase tracking-wider text-zinc-300"
+                  style={{ background: brand.colors.surface[3] }}
+                >
+                  <span className="xs:hidden">OSS</span>
+                  <span className="hidden xs:inline">Open Source</span>
+                </span>
+              )}
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+              {project.name}
+            </h1>
+            <p className="mt-3 max-w-xl text-base text-zinc-400">
+              {project.tagline}
+            </p>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
-            {project.name}
-          </h1>
-          <p className="mt-3 max-w-xl text-base text-zinc-400">
-            {project.tagline}
-          </p>
         </header>
+
+        {project.screenshots && (
+          <section aria-label="Captures d'écran" className="mb-10">
+            <ScreenshotRail
+              label="Captures d'écran"
+              shots={project.screenshots}
+              height={1200}
+            />
+          </section>
+        )}
 
         {/* Contenu */}
         <div className="flex flex-col gap-4 sm:gap-6">
@@ -166,19 +172,6 @@ export default async function ProjectPage({ params }: Props) {
             </section>
           ))}
         </div>
-
-        {project.screenshots && (
-          <section className="mt-6">
-            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-400">
-              Captures d&apos;écran
-            </h2>
-            <ScreenshotRail
-              label="Captures d'écran"
-              shots={project.screenshots}
-              height={1200}
-            />
-          </section>
-        )}
 
         {/* Stack */}
         <div className="mt-6 flex flex-wrap items-center gap-2">

@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 const experiments = [
   {
     id: "01",
-    title: "Automatisation avec OpenClaw",
+    title: "Assistant IA personnel — Hermes Agent",
     status: "Usage quotidien",
     statusColor: brand.colors.blue[400],
-    tags: ["OpenClaw", "Automation", "Assistant IA"],
-    desc: "OpenClaw lit et trie mes mails automatiquement à heure fixe, gère un calendrier partagé, envoie des rappels et tient des listes. Deux fois par jour, il relit l'historique de nos conversations pour mettre sa mémoire à jour tout seul — au-delà de l'automatisation, c'est un assistant IA à part entière dans mon quotidien.",
+    tags: ["Hermes Agent", "Automation", "Assistant IA"],
+    desc: "Hermes Agent, un agent IA open source, a remplacé OpenClaw dans mon quotidien. Il trie mes mails, gère un calendrier partagé, envoie des rappels et garde une mémoire à jour : deux fois par jour, un memory-sync la met à jour pour chacun de mes bots. Il analyse aussi mes dépôts de code et me propose des corrections. Plusieurs bots, tous basés sur Hermes Agent, se partagent les usages : code, organisation familiale, vie perso.",
   },
   {
     id: "02",

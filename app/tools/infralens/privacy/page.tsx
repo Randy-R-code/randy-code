@@ -12,7 +12,8 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Privacy — InfraLens",
-  description: "What InfraLens sends, stores, and contacts, in plain terms.",
+  description:
+    "What InfraLens sends, stores and contacts, in plain terms: no account, analysis history kept in your browser, and the third-party services involved.",
   alternates: { canonical: "/tools/infralens/privacy" },
 };
 
