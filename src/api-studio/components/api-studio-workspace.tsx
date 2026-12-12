@@ -9,6 +9,7 @@ import { useRequestHistory } from "@/api-studio/hooks/use-request-history";
 import { useSendRequest } from "@/api-studio/hooks/use-send-request";
 import type { AuthConfig } from "@/api-studio/lib/auth";
 import { buildRequestConfig } from "@/api-studio/lib/build-request-config";
+import { hasRedactedValues } from "@/api-studio/lib/history/redact";
 import type { HistoryEntry } from "@/api-studio/lib/history/types";
 import {
   applyParamsToUrl,
@@ -93,6 +94,9 @@ export function ApiStudioWorkspace({
 
   async function handleResend(entry: HistoryEntry) {
     setState(loadFromConfig(entry.request));
+    // Credentials aren't kept in history: reopen the request so they can be
+    // re-entered instead of sending the masked placeholder.
+    if (hasRedactedValues(entry)) return;
     const result = await send(entry.request);
     await history.save({
       id: crypto.randomUUID(),

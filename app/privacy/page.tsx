@@ -97,7 +97,8 @@ export default function ConfidentialitePage() {
             <span>
               <span className="font-medium text-zinc-200">Upstash</span> —
               limitation de débit (anti-abus) sur le formulaire de contact et
-              les outils du site.
+              les outils du site, et stockage temporaire des événements reçus
+              par les points de réception de webhooks d&apos;API Studio.
             </span>
           </li>
         </ul>
@@ -125,6 +126,28 @@ export default function ConfidentialitePage() {
           suivre la performance du site.
         </p>
         <p>
+          <span className="font-medium text-zinc-200">
+            Historique d&apos;API Studio
+          </span>{" "}
+          — les requêtes envoyées depuis API Studio sont conservées uniquement
+          dans votre navigateur, jamais sur nos serveurs. Les en-têtes
+          d&apos;authentification, cookies, clés d&apos;API et jetons présents
+          dans les URL sont masqués avant l&apos;enregistrement, et vous pouvez
+          supprimer l&apos;historique à tout moment depuis l&apos;outil.
+        </p>
+        <p>
+          <span className="font-medium text-zinc-200">
+            Webhooks d&apos;API Studio
+          </span>{" "}
+          — lorsque vous créez un point de réception temporaire, les requêtes
+          envoyées par le service que vous y connectez (méthode, chemin,
+          paramètres, en-têtes et corps de 256 Ko maximum, dans la limite de 50
+          événements) sont stockées chez Upstash pour que vous puissiez les
+          inspecter. Elles sont lisibles par toute personne qui dispose de
+          l&apos;adresse du point de réception : n&apos;y envoyez que des
+          données de test, jamais de données personnelles ou sensibles réelles.
+        </p>
+        <p>
           <span className="font-medium text-zinc-200">Adresse IP</span> —
           utilisée uniquement comme clé de limitation de débit (anti-abus) via
           Upstash, pour le formulaire de contact et les outils (InfraLens,
@@ -147,6 +170,15 @@ export default function ConfidentialitePage() {
             <span>
               Limitation de débit (Upstash) : effacée automatiquement sous 24h
               maximum, sans intervention.
+            </span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="mt-0.5 text-zinc-500">—</span>
+            <span>
+              Événements de webhooks (Upstash) : effacés automatiquement 24h
+              après la création du point de réception. Il n&apos;existe pas de
+              suppression manuelle dans l&apos;outil ; pour une suppression
+              anticipée, écrivez à l&apos;adresse indiquée ci-dessous.
             </span>
           </li>
           <li className="flex items-start gap-2">

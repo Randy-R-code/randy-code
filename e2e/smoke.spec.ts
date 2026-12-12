@@ -124,8 +124,11 @@ test("articles list can be filtered and searched", async ({ page }) => {
   const total = await cards.count();
   expect(total).toBeGreaterThan(1);
 
-  await page.getByLabel("Catégorie").selectOption("security");
-  await expect(cards).toHaveCount(1);
+  // Retried as a unit: an interaction fired before hydration is silently lost.
+  await expect(async () => {
+    await page.getByLabel("Catégorie").selectOption("security");
+    await expect(cards).toHaveCount(1, { timeout: 1000 });
+  }).toPass();
 
   await page.getByRole("button", { name: /réinitialiser/i }).click();
   await expect(cards).toHaveCount(total);

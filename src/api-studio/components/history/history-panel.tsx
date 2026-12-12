@@ -44,6 +44,11 @@ export function HistoryPanel({
           Clear all
         </Button>
       </div>
+      <p className="text-xs text-zinc-400">
+        Authorization headers, cookies, API keys and tokens in URLs are never
+        saved, so re-enter them when you reopen a request. Request bodies are
+        saved: keep secrets out of them.
+      </p>
 
       <ul className="flex flex-col gap-1.5">
         {entries.map((entry) => {

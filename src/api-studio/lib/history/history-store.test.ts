@@ -101,3 +101,48 @@ describe("with indexedDB available", () => {
     expect(clearEntries).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("credential scrubbing", () => {
+  beforeEach(() => {
+    vi.stubGlobal("indexedDB", {});
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  function withSecrets(id: string): HistoryEntry {
+    const base = entry(id, 1);
+    return {
+      ...base,
+      request: {
+        ...base.request,
+        headers: { Authorization: "Bearer abc", Accept: "application/json" },
+      },
+    };
+  }
+
+  it("masks credentials before saving", async () => {
+    await saveHistoryEntry(withSecrets("a"));
+
+    const saved = putEntry.mock.calls[0][0] as HistoryEntry;
+    expect(saved.request.headers).toEqual({
+      Authorization: "[redacted]",
+      Accept: "application/json",
+    });
+  });
+
+  it("scrubs entries stored by an older version when listing them", async () => {
+    getAllEntries.mockResolvedValue([withSecrets("old"), entry("clean", 2)]);
+
+    const list = await listHistoryEntries();
+
+    expect(putEntry).toHaveBeenCalledTimes(1);
+    expect(putEntry.mock.calls[0][0].request.headers.Authorization).toBe(
+      "[redacted]",
+    );
+    expect(
+      list.find((e) => e.id === "old")?.request.headers.Authorization,
+    ).toBe("[redacted]");
+  });
+});

@@ -2,6 +2,7 @@
 
 import { HISTORY_MAX_ENTRIES } from "@/api-studio/config/constants";
 import { clearEntries, deleteEntry, getAllEntries, putEntry } from "./db";
+import { redactEntry } from "./redact";
 import type { HistoryEntry } from "./types";
 
 function isSupported(): boolean {
@@ -12,7 +13,7 @@ function isSupported(): boolean {
 export async function saveHistoryEntry(entry: HistoryEntry): Promise<void> {
   if (!isSupported()) return;
 
-  await putEntry(entry);
+  await putEntry(redactEntry(entry));
 
   const all = await getAllEntries();
   if (all.length <= HISTORY_MAX_ENTRIES) return;
@@ -25,7 +26,19 @@ export async function saveHistoryEntry(entry: HistoryEntry): Promise<void> {
 export async function listHistoryEntries(): Promise<HistoryEntry[]> {
   if (!isSupported()) return [];
 
-  const all = await getAllEntries();
+  const stored = await getAllEntries();
+
+  // Entries saved by an older version may still hold credentials: scrub them
+  // once, in place, the first time they are read.
+  const all = await Promise.all(
+    stored.map(async (entry) => {
+      const redacted = redactEntry(entry);
+      if (JSON.stringify(redacted) === JSON.stringify(entry)) return entry;
+      await putEntry(redacted);
+      return redacted;
+    }),
+  );
+
   return all.sort((a, b) => b.timestamp - a.timestamp); // newest first
 }
 

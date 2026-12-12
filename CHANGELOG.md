@@ -9,6 +9,22 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.5] — 2026-12-12
+
+### Security
+
+- API Studio no longer saves credentials in its local history: authorization
+  headers, cookies, API keys and tokens in URLs are masked before
+  storage, and entries saved by earlier versions are scrubbed the next time
+  the history is opened. Reopening such a request asks for the credentials
+  again instead of resending the placeholder. Request bodies are still saved
+  and the history panel says so.
+
+### Changed
+
+- The privacy policy now describes API Studio's local request history and
+  the temporary storage of webhook events.
+
 ## [1.19.4] — 2026-12-12
 
 ### Security
