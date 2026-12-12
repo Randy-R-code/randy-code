@@ -9,6 +9,18 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.6] — 2026-12-12
+
+### Fixed
+
+- The secondary text on the project cards now meets the WCAG AA contrast
+  ratio.
+
+### Added
+
+- An automated accessibility check now covers the home, articles, about,
+  projects and privacy pages.
+
 ## [1.19.5] — 2026-12-12
 
 ### Security

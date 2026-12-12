@@ -217,7 +217,7 @@ export default function ProjectsPage() {
                   {project.name}
                 </h3>
               </div>
-              <p className="text-[11px] font-medium text-zinc-500">
+              <p className="text-[11px] font-medium text-zinc-400">
                 {project.tags.join(" · ")}
               </p>
               <p className="text-sm text-zinc-400">{project.description}</p>
