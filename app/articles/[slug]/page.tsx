@@ -246,7 +246,7 @@ export default async function BlogPostPage({ params }: Props) {
         />
 
         {related.length > 0 && (
-          <aside aria-labelledby="related-articles" className="mt-16">
+          <aside aria-labelledby="related-articles" className="mt-12">
             <h2
               id="related-articles"
               className="mb-4 text-sm font-semibold text-white"
@@ -280,28 +280,38 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Footer CTAs */}
         <div
-          className="mt-16 rounded-xl border p-6"
+          className="mt-10 rounded-xl border p-6"
           style={{
             borderColor: `${brand.colors.blue[400]}30`,
             background: brand.colors.surface[2],
           }}
         >
-          <p className="mb-4 text-sm font-semibold text-white">Mes projets</p>
-          <div className="flex flex-wrap gap-3">
+          <p className="mb-5 text-sm font-semibold text-white">Mes projets</p>
+
+          <p className="mb-2 text-[11px] font-medium uppercase tracking-widest text-zinc-400">
+            Produits
+          </p>
+          <div className="mb-5 flex flex-wrap gap-2">
             {featuredProjects.map((project) => (
               <Link
                 key={project.slug}
                 href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-opacity hover:opacity-80"
                 style={{
                   backgroundColor: "#ffffff0d",
                   color: "#ffffff",
                   border: "1px solid #ffffff18",
                 }}
               >
-                Découvrir {project.name} →
+                {project.name}
               </Link>
             ))}
+          </div>
+
+          <p className="mb-2 text-[11px] font-medium uppercase tracking-widest text-zinc-400">
+            Open source
+          </p>
+          <div className="flex flex-wrap gap-2">
             {openSourceProjects.map((project) => (
               <a
                 key={project.name}
@@ -309,7 +319,7 @@ export default async function BlogPostPage({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Voir ${project.name} sur GitHub`}
-                className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-opacity hover:opacity-80"
                 style={{
                   backgroundColor: "#ffffff0d",
                   color: "#ffffff",
@@ -321,6 +331,21 @@ export default async function BlogPostPage({ params }: Props) {
                 <ExternalLink size={11} />
               </a>
             ))}
+          </div>
+
+          <div
+            className="mt-6 flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between"
+            style={{ borderColor: "var(--border-default)" }}
+          >
+            <p className="text-sm text-zinc-300">
+              Un produit, un outil métier ou une idée à concrétiser ?
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex shrink-0 self-start items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-85 sm:self-auto"
+            >
+              Discuter du projet
+            </Link>
           </div>
         </div>
       </div>

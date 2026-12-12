@@ -3,15 +3,21 @@ import { GitHubIcon } from "@/components/github-icon";
 import { HeroText } from "@/components/hero-text";
 import { WorldMap } from "@/components/map/world-map";
 import { PlayStoreIcon } from "@/components/play-store-icon";
+import { posts } from "@/lib/blog";
+import { getCategoryLabel } from "@/lib/blog-meta";
 import { brand } from "@/lib/brand";
 import { games } from "@/lib/games";
 import { getFeaturedProjects, statusLabel } from "@/lib/projects";
 import { tools } from "@/lib/tools";
-import { ExternalLink, Wrench } from "lucide-react";
+import { Clock, ExternalLink, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 const featuredProjects = getFeaturedProjects();
+const landingArticles = [
+  ...posts.filter((p) => p.featured),
+  ...posts.filter((p) => !p.featured),
+].slice(0, 3);
 
 const color = brand.colors.blue[400];
 const toolsColor = brand.colors.green[500];
@@ -233,6 +239,66 @@ export default function Home() {
             >
               Explorer les outils →
             </Link>
+          </div>
+        </section>
+
+        {/* Articles */}
+        <section className="mt-16">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 className="text-xl font-semibold text-white">
+              Articles à la une
+            </h2>
+            <Link
+              href="/articles"
+              className="shrink-0 text-xs font-medium transition-opacity hover:opacity-80"
+              style={{ color }}
+            >
+              Tous les articles →
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {landingArticles.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/articles/${post.slug}`}
+                className="group"
+              >
+                <article
+                  className="flex h-full flex-col overflow-hidden rounded-xl border transition-shadow duration-300 group-hover:shadow-xl"
+                  style={{
+                    borderColor: `${color}18`,
+                    background: brand.colors.surface[2],
+                  }}
+                >
+                  {post.coverImage && (
+                    <div className="relative aspect-video w-full overflow-hidden bg-zinc-800">
+                      <Image
+                        src={post.coverImage}
+                        alt=""
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col gap-2 p-4">
+                    <p
+                      className="text-[10px] font-medium uppercase tracking-widest"
+                      style={{ color }}
+                    >
+                      {getCategoryLabel(post.category)}
+                    </p>
+                    <h3 className="flex-1 text-sm font-semibold leading-snug text-white transition-colors group-hover:text-blue-300">
+                      {post.title}
+                    </h3>
+                    <span className="flex items-center gap-1 text-[11px] text-zinc-400">
+                      <Clock size={10} />
+                      {post.readingTime} min
+                    </span>
+                  </div>
+                </article>
+              </Link>
+            ))}
           </div>
         </section>
 

@@ -9,6 +9,19 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.1] — 2026-12-12
+
+### Added
+
+- **Featured articles on the home page** — a section above the contact call
+  to action shows three featured articles with their cover, category and
+  reading time, and links to the full article list.
+
+### Changed
+
+- The projects block at the end of each article separates products from
+  open source projects, and ends with a contact call to action.
+
 ## [1.19.0] — 2026-12-12
 
 ### Added
