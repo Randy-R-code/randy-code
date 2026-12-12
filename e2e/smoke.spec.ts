@@ -44,9 +44,9 @@ test("an article page renders", async ({ page }) => {
   await page.goto("/articles/liflow-refonte-souvenirs-familiaux");
 
   await expect(page.locator("h1")).toBeVisible();
-  // 3 scripts: the root layout's Person + Organization schemas, plus this page's Article schema.
+  // 4 scripts: the root layout's Person + Organization schemas, plus this page's BlogPosting and BreadcrumbList schemas.
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(
-    3,
+    4,
   );
 });
 
@@ -100,4 +100,36 @@ test("old /blog post URL redirects to /articles", async ({ page }) => {
   await expect(page).toHaveURL(
     /\/articles\/liflow-refonte-souvenirs-familiaux$/,
   );
+});
+
+test("old pricing article URLs redirect permanently to the durable slug", async ({
+  request,
+}) => {
+  for (const source of [
+    "/articles/prix-site-web-2026",
+    "/blog/prix-site-web-2026",
+  ]) {
+    const response = await request.get(source, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers().location).toContain(
+      "/articles/combien-coute-un-site-web",
+    );
+  }
+});
+
+test("articles list can be filtered and searched", async ({ page }) => {
+  await page.goto("/articles");
+
+  const cards = page.locator("article");
+  const total = await cards.count();
+  expect(total).toBeGreaterThan(1);
+
+  await page.getByLabel("Catégorie").selectOption("security");
+  await expect(cards).toHaveCount(1);
+
+  await page.getByRole("button", { name: /réinitialiser/i }).click();
+  await expect(cards).toHaveCount(total);
+
+  await page.getByLabel("Rechercher un article").fill("zzzz-introuvable");
+  await expect(page.getByText(/aucun article ne correspond/i)).toBeVisible();
 });

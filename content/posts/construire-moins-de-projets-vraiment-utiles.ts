@@ -3,10 +3,15 @@ import type { PostData } from "@/lib/blog";
 const post: PostData = {
   slug: "construire-moins-de-projets-vraiment-utiles",
   title: "Construire moins de projets, mais les rendre vraiment utiles",
+  seoTitle: "Construire moins de projets, mais plus utiles — Randy Code",
   description:
-    "Pourquoi j'ai choisi de construire quelques outils open source autonomes plutôt que de multiplier les projets de démonstration, de RepoCheckup à CookieCheckup.",
+    "Outil intégré, projet open source ou projet privé : la grille de décision derrière RepoCheckup et CookieCheckup, pour construire moins mais mieux.",
   date: "2026-09-06",
-  tags: ["open source", "RepoCheckup", "CookieCheckup", "retour d'expérience"],
+  updatedAt: "2026-12-12",
+  category: "open-source-tooling",
+  format: "experience",
+  tags: ["open source", "outils développeur", "RepoCheckup", "CookieCheckup"],
+  relatedArticles: ["infralens-outil-open-source-analyse-performance-web"],
   coverImage: "/blog/construire-moins-de-projets-vraiment-utiles.jpg",
   content: `
 <p>Un portfolio de développeur peut vite devenir une collection de projets créés pour montrer qu'on sait utiliser une technologie.</p>
@@ -29,11 +34,7 @@ const post: PostData = {
 
 <p>Ils sont accessibles immédiatement, sans installation et sans compte. Ils enrichissent Randy Code au lieu de nécessiter chacun un nouveau produit, un domaine, une identité et toute l'infrastructure qui va avec.</p>
 
-<p>C'est une distinction que je trouve de plus en plus importante.</p>
-
-<p>Une idée n'a pas besoin de devenir un SaaS. Un petit outil n'a pas forcément besoin de son propre repository. Et un repository public n'a aucun intérêt simplement parce qu'il est public.</p>
-
-<p>Le format doit venir du besoin, pas l'inverse.</p>
+<p>Une idée n'a pas besoin de devenir un SaaS. Un petit outil n'a pas forcément besoin de son propre repository. Et un repository public n'a aucun intérêt simplement parce qu'il est public. <strong>Le format doit venir du besoin, pas l'inverse.</strong></p>
 
 <h2>Sortir du portfolio quand le projet le mérite</h2>
 
@@ -57,13 +58,7 @@ const post: PostData = {
 
 <h2>CookieCheckup : garder la logique, changer complètement le format</h2>
 
-<p>Après RepoCheckup, la solution facile aurait été de créer un deuxième CLI.</p>
-
-<p>Puis un troisième.</p>
-
-<p>Ce n'était pas le but.</p>
-
-<p>Je voulais que mes projets open source soient complémentaires, pas simplement des variations autour du même exercice technique.</p>
+<p>Après RepoCheckup, la solution facile aurait été de créer un deuxième CLI, puis un troisième. Ce n'était pas le but : je voulais que mes projets open source soient complémentaires, pas des variations autour du même exercice technique.</p>
 
 <p><strong><a href="https://cookie-checkup.vercel.app" target="_blank" rel="noopener noreferrer">CookieCheckup</a></strong> part donc dans une direction différente.</p>
 
@@ -119,25 +114,58 @@ const post: PostData = {
 
 <p>Et c'est probablement ce que je trouve le plus intéressant dans cette démarche : <strong>construire pour quelqu'un qu'on ne connaît pas encore</strong>.</p>
 
-<h2>Moins de projets, davantage de complémentarité</h2>
+<h2>Une grille de décision : intégré, open source ou privé</h2>
 
-<p>Je n'ai donc pas pour objectif de transformer mon GitHub en catalogue.</p>
+<p>Je n'ai pas pour objectif de transformer mon GitHub en catalogue. RepoCheckup couvre le CLI et l'écosystème Node.js/npm, CookieCheckup explore l'interface et le comportement du navigateur, et les outils intégrés à Randy Code répondent rapidement à des besoins ciblés. Cette séparation me convient mieux qu'une règle du type « tout doit être open source » ou « tout doit être intégré au portfolio ».</p>
 
-<p>RepoCheckup couvre le CLI et l'écosystème Node.js/npm.</p>
+<p>Pour décider où placer un nouveau projet, voici les questions que je me pose :</p>
 
-<p>CookieCheckup explore davantage l'interface, React et le comportement du navigateur.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Question</th>
+      <th scope="col">Outil intégré au portfolio</th>
+      <th scope="col">Projet open source autonome</th>
+      <th scope="col">Projet privé</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Le besoin est-il ponctuel et ciblé ?</th>
+      <td>Oui : utile immédiatement, sans installation ni compte</td>
+      <td>Non : le format demande sa propre distribution (CLI, package, documentation, releases)</td>
+      <td>Peu importe</td>
+    </tr>
+    <tr>
+      <th scope="row">Mérite-t-il son identité propre (repository, documentation, versions) ?</th>
+      <td>Non, il enrichit Randy Code sans nouveau produit ni nouveau domaine</td>
+      <td>Oui, il apporte quelque chose que mes projets publics n'apportent pas déjà</td>
+      <td>Non</td>
+    </tr>
+    <tr>
+      <th scope="row">Quelqu'un d'extérieur peut-il en tirer parti ?</th>
+      <td>Oui, directement dans le navigateur</td>
+      <td>Oui, en l'installant, en le lisant ou en contribuant</td>
+      <td>Non, ou pas encore</td>
+    </tr>
+    <tr>
+      <th scope="row">Ai-je l'envie et le temps de le maintenir publiquement ?</th>
+      <td>Il suit la maintenance du portfolio</td>
+      <td>Oui, sinon il n'a pas de raison d'exister</td>
+      <td>Pas de contrainte publique</td>
+    </tr>
+    <tr>
+      <th scope="row">Est-ce une application personnelle ou un produit en cours de développement ?</th>
+      <td>Non</td>
+      <td>Non</td>
+      <td>Oui : rien n'oblige à le rendre public</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-<p>Les outils intégrés à Randy Code continuent, eux, à remplir un autre rôle : répondre rapidement à des besoins ciblés sans transformer chaque idée en projet indépendant.</p>
-
-<p>Cette séparation me convient beaucoup mieux qu'une règle du type « tout doit être open source » ou, à l'inverse, « tout doit être intégré au portfolio ».</p>
-
-<p>Certains projets doivent rester privés.</p>
-
-<p>Certains petits outils fonctionnent mieux directement dans Randy Code.</p>
-
-<p>Et certains méritent de devenir des projets open source autonomes.</p>
-
-<p>L'important est surtout de savoir pourquoi.</p>
+<p>Cette grille résume ma démarche, pas une règle universelle : le plus important est de pouvoir expliquer pourquoi un projet prend tel format.</p>
 
 <h2>Construire quelque chose qui mérite de rester</h2>
 
@@ -145,15 +173,9 @@ const post: PostData = {
 
 <p>RepoCheckup et CookieCheckup prolongent cette idée, mais en dehors du portfolio.</p>
 
-<p>Je ne sais pas combien de projets open source viendront ensuite, et je préfère justement ne pas me fixer un nombre.</p>
+<p>Je ne sais pas combien de projets open source viendront ensuite, et je préfère ne pas me fixer un nombre. La contrainte que je veux garder est plus simple : <strong>un nouveau projet public doit apporter quelque chose que les précédents n'apportent pas déjà</strong>. S'il n'y a pas de besoin, pas de différence intéressante ou pas l'envie de le maintenir, il n'a probablement pas besoin d'exister.</p>
 
-<p>La contrainte que je veux garder est plus simple : <strong>un nouveau projet public doit apporter quelque chose que les précédents n'apportent pas déjà</strong>.</p>
-
-<p>S'il n'y a pas de besoin, pas de différence intéressante ou pas l'envie de le maintenir, il n'a probablement pas besoin d'exister.</p>
-
-<p>Construire moins laisse aussi plus de temps pour terminer, documenter, améliorer et maintenir ce qui existe déjà.</p>
-
-<p>Et pour un projet open source, c'est peut-être finalement ce qui compte le plus.</p>
+<p>Construire moins laisse aussi plus de temps pour terminer, documenter, améliorer et maintenir ce qui existe déjà. Pour un projet open source, c'est peut-être ce qui compte le plus.</p>
 `,
 };
 

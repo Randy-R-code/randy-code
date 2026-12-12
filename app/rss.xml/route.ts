@@ -1,4 +1,5 @@
 import { posts } from "@/lib/blog";
+import { getCategoryLabel } from "@/lib/blog-meta";
 
 export const dynamic = "force-static";
 
@@ -23,6 +24,7 @@ export async function GET() {
       <link>${url}</link>
       <guid>${url}</guid>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
+      <category>${escapeXml(getCategoryLabel(post.category))}</category>
       <description>${escapeXml(post.description)}</description>
     </item>`;
     })

@@ -4,10 +4,15 @@ const post: PostData = {
   slug: "beau-site-web-seo-google",
   title:
     "Création de site web : pourquoi un beau design ne suffit pas pour être visible sur Google",
+  seoTitle: "Beau design et SEO : être visible sur Google — Randy Code",
   description:
-    "Un site visuellement réussi peut rester totalement invisible sur Google. Pourquoi le SEO doit être pensé dès la structure, pas ajouté après coup.",
+    "Un site réussi visuellement peut rester invisible sur Google. Pourquoi le SEO se pense dès la structure, avec une checklist et un exemple d'architecture.",
   date: "2026-02-12",
-  tags: ["SEO", "création de site web", "référencement"],
+  updatedAt: "2026-12-12",
+  category: "web-development",
+  format: "advice",
+  tags: ["SEO", "création de site web", "design web", "architecture"],
+  relatedArticles: ["combien-coute-un-site-web"],
   coverImage: "/blog/beau-site-web-seo-google.jpg",
   content: `
 <p>Quand on parle de créer un site web, on pense souvent d'abord au design. Est-ce qu'il est moderne ? Est-ce qu'il fait "pro" ? Est-ce qu'il donne une bonne image ?</p>
@@ -32,7 +37,7 @@ const post: PostData = {
 </ul>
 <p>Et à la fin, ça donne un site qui fait bonne impression… mais qui ne ramène personne.</p>
 
-<h2>Google ne "voit" pas ton site comme un humain</h2>
+<h2>Google ne "voit" pas votre site comme un humain</h2>
 <p>C'est probablement l'un des points les plus importants. Quand une personne arrive sur un site, elle va juger le design, la clarté, l'ambiance générale et la confiance que ça inspire.</p>
 <p>Google, lui, ne fonctionne pas comme ça. Il essaie surtout de comprendre :</p>
 <ul>
@@ -41,7 +46,7 @@ const post: PostData = {
   <li>sur quelles recherches il pourrait être pertinent</li>
   <li>si les pages répondent vraiment à une intention</li>
 </ul>
-<p>Et si ton site n'est pas construit clairement, Google comprend mal — ou ne comprend presque rien. Tu peux avoir un site très propre visuellement, mais si tout est trop générique, trop vide ou trop mal organisé, il aura du mal à remonter.</p>
+<p>Et si votre site n'est pas construit clairement, Google comprend mal — ou ne comprend presque rien. Vous pouvez avoir un site très propre visuellement, mais si tout est trop générique, trop vide ou trop mal organisé, il aura du mal à remonter.</p>
 
 <h2>Beaucoup de sites sont pensés comme des plaquettes, pas comme des outils</h2>
 <p>C'est un truc que je remarque souvent. Beaucoup de sites sont conçus comme une sorte de vitrine statique :</p>
@@ -52,7 +57,7 @@ const post: PostData = {
   <li>une page contact</li>
 </ul>
 <p>Et sur le principe, ce n'est pas mauvais. Mais si tout est regroupé dans une seule page, avec très peu de contenu utile, il devient difficile de se positionner correctement sur Google.</p>
-<p>Par exemple, si tu proposes plusieurs services ou que tu travailles sur plusieurs zones géographiques, il est souvent plus logique d'avoir des pages dédiées plutôt qu'un seul bloc générique. Sinon, ton site dit un peu tout… mais sans vraiment approfondir quoi que ce soit. Et pour le référencement, ce n'est pas idéal.</p>
+<p>Par exemple, si vous proposez plusieurs services ou que vous travaillez sur plusieurs zones géographiques, il est souvent plus logique d'avoir des pages dédiées plutôt qu'un seul bloc générique. Sinon, votre site dit un peu tout… mais sans vraiment approfondir quoi que ce soit. Et pour le référencement, ce n'est pas idéal.</p>
 
 <h2>Le SEO ne commence pas "après le site"</h2>
 <p>C'est probablement l'erreur la plus fréquente. Beaucoup de gens pensent qu'on fait d'abord le site, puis "le SEO" après. Alors qu'en réalité, <strong>le SEO commence dès la structure du site</strong>.</p>
@@ -64,6 +69,31 @@ const post: PostData = {
   <li>comment rendre le site clair pour un humain… et pour Google</li>
 </ul>
 <p>Si cette base n'est pas pensée dès le départ, on finit souvent par devoir tout reprendre plus tard : ajouter des pages, revoir les textes, changer la hiérarchie, restructurer le contenu. Et au final, ça coûte plus de temps que de l'avoir prévu correctement au début.</p>
+
+<h2>Un exemple d'architecture</h2>
+<p>Prenons un cas type illustratif : un indépendant qui propose trois services et intervient dans deux villes. Une page unique mélange tout. Une structure plus lisible pour les visiteurs comme pour Google ressemblerait à ceci :</p>
+<ul>
+  <li><strong>Accueil</strong> : ce que vous faites, pour qui, et les accès vers les services ;</li>
+  <li><strong>Une page par service</strong> : chacune répond à une intention précise, avec un contenu propre ;</li>
+  <li><strong>Une page par zone d'intervention</strong>, uniquement si elle apporte une information réelle (et pas une copie des autres pages avec un nom de ville changé) ;</li>
+  <li><strong>À propos et contact</strong> : qui vous êtes, comment vous joindre.</li>
+</ul>
+<p>Chaque page a un titre et une description qui lui sont propres, un seul titre de niveau 1, et des liens internes vers les pages voisines.</p>
+
+<h2>Une checklist SEO avant de publier</h2>
+<p>Avant la mise en ligne, voici les points que je vérifie. Ils reprennent les recommandations du <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">guide de démarrage SEO de Google</a> :</p>
+<ul>
+  <li>un titre de page (balise title) unique et explicite pour chaque page ;</li>
+  <li>une meta description rédigée pour donner envie de cliquer, différente d'une page à l'autre ;</li>
+  <li>un seul titre H1 par page, puis des sous-titres qui structurent le contenu ;</li>
+  <li>des URL courtes et lisibles, qui ne changeront pas ;</li>
+  <li>des liens internes entre pages liées, avec des intitulés qui décrivent la destination ;</li>
+  <li>des images optimisées avec un texte alternatif pertinent ;</li>
+  <li>une URL canonique, un fichier sitemap et un fichier robots.txt cohérents ;</li>
+  <li>un affichage correct sur mobile et un site rapide ;</li>
+  <li>le site déclaré dans Google Search Console pour suivre son indexation.</li>
+</ul>
+<p>Pour vérifier une partie de cette liste sans rien installer, j'utilise <a href="/tools/metalens">MetaLens</a>, qui affiche les balises title, description, Open Graph, Twitter Cards, canonical et robots d'une page. <a href="/tools/infralens">InfraLens</a> complète avec l'analyse de fichiers comme le robots.txt et le sitemap.</p>
 
 <h2>Un site utile bat souvent un site impressionnant</h2>
 <p>Je pense qu'on surestime parfois l'impact du "wow". Oui, un site très travaillé peut marquer les esprits. Mais dans la réalité, pour beaucoup d'activités, ce qui compte surtout c'est :</p>

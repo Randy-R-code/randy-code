@@ -3,16 +3,22 @@ import type { PostData } from "@/lib/blog";
 const post: PostData = {
   slug: "ia-copilote-developpement-neuf-mois-plus-tard",
   title: "9 mois plus tard : l'IA est devenue mon copilote",
+  seoTitle: "Développer avec l'IA : neuf mois de workflow — Randy Code",
   description:
-    "Neuf mois après mon premier article, l'IA écrit presque tout mon code et je n'ai pas perdu le contrôle : je l'ai déplacé vers les specs, le contexte et la validation. Retour d'expérience sur un workflow qui a changé de niveau d'abstraction.",
+    "Neuf mois après mon premier article, l'IA écrit presque tout mon code et je n'ai pas perdu le contrôle : il est passé aux specs, au contexte et à la validation.",
   date: "2026-10-04",
-  tags: ["IA", "développement web", "workflow développeur"],
+  updatedAt: "2026-12-12",
+  category: "artificial-intelligence",
+  format: "experience",
+  tags: ["IA", "agents IA", "workflow développeur", "développement web"],
+  featured: true,
+  relatedArticles: ["ia-developpement-web-workflow-coder-sans-perdre-controle"],
   coverImage: "/blog/ia-copilote-developpement-neuf-mois-plus-tard.jpg",
   content: `
 <p>En janvier, j'écrivais <a href="/articles/ia-developpement-web-workflow-coder-sans-perdre-controle">un article</a> sur la place que l'IA avait prise dans ma manière de développer. Ma conclusion tenait en une phrase : <strong>« L'IA comme assistant, jamais comme pilote. »</strong></p>
 <p>Neuf mois plus tard, je le formulerais différemment. <strong>L'IA est devenue mon copilote.</strong></p>
 <p>Pas parce que je lui ai progressivement laissé prendre toutes les décisions. Au contraire. Je décide toujours de ce que je veux construire, de la stack que je vais utiliser, de l'expérience que je veux proposer et des compromis que je suis prêt à faire. Mais entre l'idée et le résultat final, ma façon de travailler a profondément changé.</p>
-<p>Aujourd'hui, l'IA écrit pratiquement 100 % de mon code. Et paradoxalement, je n'ai pas l'impression d'avoir moins de contrôle sur mes projets. J'ai surtout déplacé ce contrôle ailleurs.</p>
+<p>Aujourd'hui, l'IA écrit pratiquement 100 % de mon code. Et paradoxalement, je n'ai pas l'impression d'avoir moins de contrôle sur mes projets : je l'ai surtout déplacé ailleurs.</p>
 
 <h2>Ce qui a changé depuis janvier</h2>
 <p>Dans mon premier article, j'expliquais que j'utilisais principalement l'IA pour réfléchir, structurer une fonctionnalité, vérifier une approche ou identifier des cas limites. Elle pouvait générer du code, évidemment, mais je gardais une relation très directe avec celui-ci. J'avais notamment une règle simple :</p>
@@ -37,6 +43,11 @@ const post: PostData = {
 <p>Une fonctionnalité bien préparée peut contenir son comportement attendu, les règles UX, les contraintes techniques, les fichiers concernés, les cas limites et parfois même ce qu'il ne faut surtout pas modifier. Je passe donc davantage de temps à définir précisément le résultat avant de lancer l'implémentation.</p>
 <p>Ça peut sembler paradoxal : l'IA permet de produire du code extrêmement rapidement, mais elle m'a poussé à passer <strong>davantage de temps avant le code</strong>. Et plus cette préparation est bonne, moins j'ai besoin d'intervenir pendant l'exécution.</p>
 
+<h2>À quoi ressemble concrètement le cadre</h2>
+<p>Deux exemples réels, pour que « spec » et « skill » ne restent pas des mots abstraits.</p>
+<p><strong>Une spec</strong> : celle que j'ai écrite pour la fonctionnalité « Histoires » de Liflow. Elle s'ouvre sur une consigne impérative : l'agent doit d'abord explorer le dépôt en lecture seule, présenter ses constats et un plan, puis attendre mon accord avant de modifier quoi que ce soit. Viennent ensuite le contexte produit, l'intention, le comportement attendu avec ses cas limites, les exigences de sécurité et de permissions, les points ouverts à me soumettre, les livrables attendus avant tout code et des critères d'acceptation. La spec ne décrit donc pas seulement le résultat : elle fixe aussi la manière de travailler.</p>
+<p><strong>Un skill</strong> : celui qui audite l'état de santé de ce site avant un déploiement. Il commence par une règle absolue : lecture seule, jamais de modification du code ni de l'état du déploiement. Il liste ensuite les points à contrôler (tests, CI, en-têtes de sécurité, SEO, PWA), puis impose un format de sortie : un verdict par point, appuyé sur une preuve ou marqué <code>NOT VERIFIABLE</code>. Ce dernier garde-fou vise un défaut classique : transformer une hypothèse en validation. Un autre de mes skills interdit tout commit sans mon accord explicite.</p>
+
 <h2>Le contexte est devenu une partie de mon environnement de développement</h2>
 <p>En janvier, j'insistais déjà beaucoup sur l'importance du contexte. Sur ce point, mon avis n'a pas changé. Il s'est plutôt renforcé.</p>
 <p>Un agent sans contexte peut produire quelque chose de techniquement correct et pourtant complètement incohérent avec le reste du projet :</p>
@@ -52,8 +63,8 @@ const post: PostData = {
 <p>Le but n'est pas d'écrire une instruction gigantesque avant chaque demande. C'est exactement l'inverse. <strong>Le cadre existe déjà.</strong> L'agent peut donc travailler avec les mêmes attentes d'une session à l'autre sans que j'aie à réexpliquer constamment ma manière de structurer un projet, de modifier du code ou de vérifier son travail. Et c'est probablement l'une des raisons principales pour lesquelles je peux aujourd'hui déléguer autant d'implémentation.</p>
 
 <h2>Les agents ne sont bons que dans le cadre qu'on leur donne</h2>
-<p>Sans ce cadre, je retrouve encore beaucoup des problèmes classiques du code généré par IA : des modifications inutiles, une tendance à compliquer quelque chose qui pouvait rester simple, une instruction oubliée au milieu d'une tâche importante, une solution qui fonctionne isolément mais qui ne respecte pas suffisamment l'architecture existante. Ou simplement du code qui paraît convaincant au premier regard mais qui ne répond pas exactement au problème.</p>
-<p>Je ne considère donc pas que les modèles soient devenus magiquement capables de construire n'importe quel projet seuls. Ce qui s'est amélioré, ce sont les modèles, évidemment. Mais <strong>ma manière de travailler avec eux s'est aussi énormément améliorée</strong>.</p>
+<p>Sans ce cadre, je retrouve encore les problèmes classiques du code généré par IA : des modifications inutiles, une tendance à compliquer ce qui pouvait rester simple, une instruction oubliée au milieu d'une tâche importante, ou du code convaincant au premier regard mais qui ne répond pas exactement au problème.</p>
+<p>Je ne considère donc pas que les modèles soient capables de construire n'importe quel projet seuls. Les modèles se sont améliorés, évidemment, mais <strong>ma manière de travailler avec eux aussi</strong>.</p>
 <p>Au fil des projets, j'ai transformé les problèmes récurrents en règles. Les méthodes qui fonctionnent bien deviennent réutilisables. Les erreurs intéressantes deviennent des garde-fous. Petit à petit, l'environnement s'améliore. Et plus cet environnement devient fiable, plus je peux laisser l'agent travailler longtemps sans intervenir.</p>
 
 <h2>Aujourd'hui, plusieurs IA ont des rôles différents</h2>
@@ -95,12 +106,11 @@ const post: PostData = {
   <li>je valide le résultat.</li>
 </ul>
 <p>Et entre les deux, je peux laisser une part beaucoup plus importante de l'exécution à des agents.</p>
-<p>Cela ne signifie pas que le code n'a plus d'importance. Au contraire : lorsqu'un problème apparaît, il faut toujours être capable de descendre d'un niveau, comprendre ce qui se passe et remettre en question l'implémentation. Mais je n'ai plus besoin de rester constamment à ce niveau.</p>
-<p><strong>Mon travail s'est déplacé de l'écriture systématique du code vers la conception et le contrôle du système qui le produit.</strong></p>
+<p>Cela ne signifie pas que le code n'a plus d'importance : lorsqu'un problème apparaît, il faut toujours être capable de descendre d'un niveau et de remettre en question l'implémentation. Mais je n'ai plus besoin de rester constamment à ce niveau.</p>
 
 <h2>D'assistant à copilote</h2>
-<p>En janvier, je terminais mon article avec une idée simple : <strong>l'IA comme assistant, jamais comme pilote.</strong> Je comprends toujours ce que je voulais dire. Et sur le fond, je suis encore assez proche de cette position. Je ne veux pas donner une idée vague à une IA et accepter aveuglément ce qui en sort. Je ne veux pas qu'elle choisisse à ma place ce que doit devenir un produit. Je ne veux pas non plus confondre vitesse de génération et qualité du résultat.</p>
-<p>Mais je ne peux plus vraiment parler d'un simple assistant. L'IA participe aujourd'hui à pratiquement toutes les étapes de mon développement : réflexion, architecture, spécifications, implémentation, vérification et corrections. Elle écrit même la quasi-totalité du code. Le terme qui correspond le mieux à cette relation est donc probablement <strong>copilote</strong>.</p>
+<p>En janvier, je terminais mon article avec une idée simple : <strong>l'IA comme assistant, jamais comme pilote.</strong> Sur le fond, je suis encore assez proche de cette position : je ne veux pas accepter aveuglément ce qui sort d'une idée vague, ni qu'une IA choisisse à ma place ce que doit devenir un produit, ni confondre vitesse de génération et qualité du résultat.</p>
+<p>Mais je ne peux plus vraiment parler d'un simple assistant. L'IA participe aujourd'hui à pratiquement toutes les étapes de mon développement : réflexion, architecture, spécifications, implémentation, vérification et corrections. Le terme qui correspond le mieux à cette relation est donc probablement <strong>copilote</strong>.</p>
 <p>Un copilote avec lequel je peux discuter. À qui je peux déléguer énormément. Qui peut parfois me proposer une meilleure direction que celle que j'avais imaginée. Mais qui travaille dans un cadre que j'ai défini et vers une destination que j'ai choisie.</p>
 <p>Neuf mois plus tard, je n'ai donc pas abandonné l'idée de garder le contrôle. <strong>J'ai simplement appris à ne plus confondre contrôle et écriture du code.</strong></p>
   `.trim(),

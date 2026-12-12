@@ -1,11 +1,16 @@
 import type { BlogPost } from "./blog";
+import { getCategoryLabel } from "./blog-meta";
 import type { Game } from "./games";
 import type { Project } from "./projects";
+
+const PERSON_ID = "https://randy-code.dev/#person";
+const ORGANIZATION_ID = "https://randy-code.dev/#organization";
 
 export function buildPersonSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID,
     name: "Randy Rimbault",
     jobTitle: "Développeur fullstack TypeScript",
     url: "https://randy-code.dev",
@@ -27,6 +32,7 @@ export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: "Randy Code",
     url: "https://randy-code.dev",
     description:
@@ -42,23 +48,44 @@ export function buildOrganizationSchema() {
 }
 
 export function buildArticleSchema(post: BlogPost) {
+  const url = `https://randy-code.dev/articles/${post.slug}`;
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: {
-      "@type": "Person",
-      name: "Randy Rimbault",
-      url: "https://randy-code.dev",
-    },
-    publisher: {
-      "@type": "Person",
-      name: "Randy Rimbault",
-      url: "https://randy-code.dev",
-    },
-    url: `https://randy-code.dev/articles/${post.slug}`,
+    dateModified: post.updatedAt ?? post.date,
+    inLanguage: "fr-FR",
+    articleSection: getCategoryLabel(post.category),
+    keywords: post.tags.join(", "),
+    ...(post.coverImage && {
+      image: `https://randy-code.dev${post.coverImage}`,
+    }),
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+  };
+}
+
+export function buildBreadcrumbSchema(post: BlogPost) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: "Accueil", url: "https://randy-code.dev" },
+      { name: "Articles", url: "https://randy-code.dev/articles" },
+      {
+        name: post.title,
+        url: `https://randy-code.dev/articles/${post.slug}`,
+      },
+    ].map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
   };
 }
 

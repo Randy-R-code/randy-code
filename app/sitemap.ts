@@ -1,4 +1,4 @@
-import { posts } from "@/lib/blog";
+import { getLastModified, posts } from "@/lib/blog";
 import { games } from "@/lib/games";
 import { projects } from "@/lib/projects";
 import type { MetadataRoute } from "next";
@@ -63,7 +63,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/articles`,
-      lastModified: new Date(),
+      lastModified: new Date(
+        posts.map(getLastModified).sort().at(-1) ?? new Date(),
+      ),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -71,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const articleRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${BASE_URL}/articles/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(getLastModified(post)),
     changeFrequency: "yearly",
     priority: 0.7,
   }));

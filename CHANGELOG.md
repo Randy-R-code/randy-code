@@ -9,6 +9,38 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.0] — 2026-12-12
+
+### Added
+
+- **Article classification** — every article now has a category and a
+  format, plus tags drawn from a controlled vocabulary. Articles can also be
+  featured, marked as updated, linked to up to three related articles or
+  grouped in a series.
+- **Searchable article list** — the articles page gains text search and
+  category, format and tag filters, with a featured section.
+- **Richer article pages** — update date, related articles, series
+  navigation, an automatic table of contents for guides, and table and
+  callout styles.
+- **Search and sharing metadata** — article Open Graph and Twitter Cards,
+  BlogPosting and BreadcrumbList structured data, sitemap dates based on the
+  last update, and categories in the RSS feed.
+
+### Changed
+
+- The pricing article moves to a durable URL,
+  `/articles/combien-coute-un-site-web` (old URLs redirect permanently), and
+  is refreshed for 2027: HT/TTC, a price table, examples and sources.
+- The SSRF article is deepened with the real validation, DNS pinning and
+  redirect handling, defensive tests, limits and OWASP sources.
+- The InfraLens article reflects its current scope and shows a real report.
+- The AI copilot article gains concrete spec and skill examples, and the
+  open source article a decision grid.
+- The SEO article gains a checklist and an architecture example; the Liflow
+  and Next.js 16 articles are cross-linked and contextualized, and the
+  January AI article carries a dated-testimony note.
+- Article titles, descriptions and tags are normalized.
+
 ## [1.18.4] — 2026-12-11
 
 ### Changed

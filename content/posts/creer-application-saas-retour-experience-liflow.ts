@@ -3,13 +3,27 @@ import type { PostData } from "@/lib/blog";
 const post: PostData = {
   slug: "creer-application-saas-retour-experience-liflow",
   title: "Créer une application SaaS de A à Z : retour d'expérience sur Liflow",
+  seoTitle: "Créer une application SaaS de A à Z : Liflow — Randy Code",
   description:
     "Comment j'ai conçu Liflow, une app SaaS de partage en capsules — architecture, refactoring complet et leçons concrètes après un projet développé de A à Z.",
   date: "2025-11-26",
-  tags: ["SaaS", "développement web", "retour d'expérience"],
+  category: "product-entrepreneurship",
+  format: "experience",
+  tags: ["SaaS", "Liflow", "développement web"],
+  relatedArticles: [
+    "nextjs-16-recommencer-application-saas-zero",
+    "liflow-refonte-souvenirs-familiaux",
+  ],
   coverImage: "/blog/creer-application-saas-retour-experience-liflow.jpg",
   content: `
-<p><em>Note : cet article date de novembre 2025 et décrit une version antérieure de Liflow, centrée sur le partage par capsules. Le produit a depuis été entièrement repensé — voir <a href="/articles/liflow-refonte-souvenirs-familiaux">l'article de mai 2026</a> pour la version actuelle, recentrée sur la timeline de souvenirs familiaux.</em></p>
+<div class="note">
+  <p><strong>Un témoignage daté.</strong> Cet article date de novembre 2025 et décrit une version antérieure de Liflow, centrée sur le partage par capsules ; je le conserve tel quel. Le produit a ensuite connu deux étapes :</p>
+  <ul>
+    <li>décembre 2025 : l'application a été recommencée de zéro, voir <a href="/articles/nextjs-16-recommencer-application-saas-zero">Next.js 16 : pourquoi j'ai recommencé mon application SaaS de zéro</a> ;</li>
+    <li>mai 2026 : le produit a été entièrement repensé autour de la timeline de souvenirs familiaux, voir <a href="/articles/liflow-refonte-souvenirs-familiaux">J'ai complètement repensé Liflow</a>.</li>
+  </ul>
+  <p>Pour la version actuelle, consultez <a href="/projects/liflow">la page du projet Liflow</a>.</p>
+</div>
 <p>Liflow est né d'un besoin très concret : j'avais envie d'un outil de partage simple, clair, et réellement utile au quotidien.</p>
 <p>Pour collaborer avec mes proches ou quelques personnes, je me retrouvais sans cesse à jongler avec plusieurs outils : WhatsApp pour discuter, Discord pour certains groupes, Google Drive pour les fichiers, parfois un calendrier à côté… Tout était dispersé, difficile à retrouver, et rarement pensé comme un ensemble cohérent.</p>
 <p>J'avais envie de tout regrouper au même endroit, sans bruit inutile.</p>

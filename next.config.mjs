@@ -7,6 +7,11 @@ const nextConfig = {
       { source: "/seo", destination: "/about", permanent: true },
       { source: "/background", destination: "/about", permanent: true },
       { source: "/blog", destination: "/articles", permanent: true },
+      {
+        source: "/articles/prix-site-web-2026",
+        destination: "/articles/combien-coute-un-site-web",
+        permanent: true,
+      },
       // Slugs énumérés explicitement — un wildcard /blog/:slug* entrerait
       // en collision avec les assets statiques servis sous public/blog/*.jpg
       {
@@ -16,7 +21,7 @@ const nextConfig = {
       },
       {
         source: "/blog/prix-site-web-2026",
-        destination: "/articles/prix-site-web-2026",
+        destination: "/articles/combien-coute-un-site-web",
         permanent: true,
       },
       {

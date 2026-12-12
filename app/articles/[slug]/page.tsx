@@ -1,7 +1,14 @@
 import { GitHubIcon } from "@/components/github-icon";
-import { formatDate, getPost, posts } from "@/lib/blog";
+import {
+  getPost,
+  getRelatedPosts,
+  getSeriesPosts,
+  posts,
+  withHeadingIds,
+} from "@/lib/blog";
+import { formatDate, getCategoryLabel, getFormatLabel } from "@/lib/blog-meta";
 import { brand } from "@/lib/brand";
-import { buildArticleSchema } from "@/lib/json-ld";
+import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/json-ld";
 import { openSourceProjects } from "@/lib/open-source";
 import { getFeaturedProjects } from "@/lib/projects";
 import { ArrowLeft, Clock, ExternalLink } from "lucide-react";
@@ -16,10 +23,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
+  const title = post.seoTitle ?? `${post.title} — Randy Code`;
+  const images = post.coverImage
+    ? [{ url: post.coverImage, width: 1672, height: 941, alt: post.title }]
+    : undefined;
   return {
-    title: `${post.title} — Randy Code`,
+    title,
     description: post.description,
     alternates: { canonical: `/articles/${post.slug}` },
+    openGraph: {
+      type: "article",
+      title,
+      description: post.description,
+      url: `/articles/${post.slug}`,
+      siteName: "Randy Code",
+      locale: "fr_FR",
+      publishedTime: post.date,
+      modifiedTime: post.updatedAt ?? post.date,
+      authors: ["Randy Rimbault"],
+      section: getCategoryLabel(post.category),
+      tags: post.tags,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: post.description,
+      images: post.coverImage ? [post.coverImage] : undefined,
+    },
   };
 }
 
@@ -33,6 +64,12 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const featuredProjects = getFeaturedProjects();
+  const related = getRelatedPosts(post);
+  const series = getSeriesPosts(post);
+  const { html, toc } =
+    post.format === "guide"
+      ? withHeadingIds(post.content)
+      : { html: post.content, toc: [] };
 
   return (
     <main className="flex-1 pb-20">
@@ -40,6 +77,12 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(buildArticleSchema(post)),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildBreadcrumbSchema(post)),
         }}
       />
       {/* Hero image + overlay */}
@@ -68,6 +111,12 @@ export default async function BlogPostPage({ params }: Props) {
         {/* Gradient overlay + title */}
         <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/80 via-black/30 to-transparent px-6 pb-8">
           <div className="mx-auto w-full max-w-3xl">
+            <p
+              className="mb-2 text-[11px] font-medium uppercase tracking-widest"
+              style={{ color: brand.colors.blue[400] }}
+            >
+              {getCategoryLabel(post.category)} · {getFormatLabel(post.format)}
+            </p>
             <div className="mb-3 flex flex-wrap gap-1.5">
               {post.tags.map((tag) => (
                 <span
@@ -86,7 +135,10 @@ export default async function BlogPostPage({ params }: Props) {
               {post.title}
             </h1>
             <p className="mt-2 text-sm text-zinc-400 drop-shadow">
-              Publié le {formatDate(post.date)} ·{" "}
+              Publié le {formatDate(post.date)}
+              {post.updatedAt &&
+                ` · Mis à jour le ${formatDate(post.updatedAt)}`}{" "}
+              ·{" "}
               <span className="inline-flex items-center gap-1">
                 <Clock size={11} />
                 {post.readingTime} min de lecture
@@ -126,11 +178,105 @@ export default async function BlogPostPage({ params }: Props) {
           Tous les articles
         </Link>
 
+        {series.length > 1 && (
+          <nav
+            aria-label="Dans la même série"
+            className="mb-8 rounded-xl border p-5"
+            style={{
+              borderColor: `${brand.colors.blue[400]}30`,
+              background: brand.colors.surface[2],
+            }}
+          >
+            <p className="mb-3 text-sm font-semibold text-white">
+              Dans la même série
+            </p>
+            <ol className="list-decimal space-y-1 pl-5 text-sm text-zinc-300">
+              {series.map((p) => (
+                <li key={p.slug}>
+                  {p.slug === post.slug ? (
+                    <span aria-current="page" className="text-white">
+                      {p.title}
+                    </span>
+                  ) : (
+                    <Link
+                      href={`/articles/${p.slug}`}
+                      className="hover:text-white"
+                    >
+                      {p.title}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        {toc.length > 0 && (
+          <nav
+            aria-label="Sommaire"
+            className="mb-8 rounded-xl border p-5"
+            style={{
+              borderColor: `${brand.colors.blue[400]}30`,
+              background: brand.colors.surface[2],
+            }}
+          >
+            <p className="mb-3 text-sm font-semibold text-white">Sommaire</p>
+            <ul className="space-y-1.5 text-sm">
+              {toc.map((entry) => (
+                <li
+                  key={entry.id}
+                  className={entry.level === 3 ? "pl-4" : undefined}
+                >
+                  <a
+                    href={`#${entry.id}`}
+                    className="text-zinc-300 hover:text-white"
+                  >
+                    {entry.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         {/* Prose */}
         <div
           className="prose-blog mt-6"
-          dangerouslySetInnerHTML={{ __html: post.content }}
+          dangerouslySetInnerHTML={{ __html: html }}
         />
+
+        {related.length > 0 && (
+          <aside aria-labelledby="related-articles" className="mt-16">
+            <h2
+              id="related-articles"
+              className="mb-4 text-sm font-semibold text-white"
+            >
+              Articles associés
+            </h2>
+            <ul className="space-y-3">
+              {related.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/articles/${p.slug}`}
+                    className="group block rounded-xl border p-4 transition-colors hover:border-white/25"
+                    style={{
+                      borderColor: `${brand.colors.blue[400]}30`,
+                      background: brand.colors.surface[2],
+                    }}
+                  >
+                    <span className="block text-sm font-medium text-white">
+                      {p.title}
+                    </span>
+                    <span className="mt-1 block text-xs text-zinc-400">
+                      {getCategoryLabel(p.category)} ·{" "}
+                      {getFormatLabel(p.format)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
 
         {/* Footer CTAs */}
         <div

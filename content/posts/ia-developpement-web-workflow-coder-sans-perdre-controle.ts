@@ -4,13 +4,20 @@ const post: PostData = {
   slug: "ia-developpement-web-workflow-coder-sans-perdre-controle",
   title:
     "IA et développement web : mon workflow pour coder sans perdre le contrôle",
+  seoTitle: "IA et développement web : garder le contrôle — Randy Code",
   description:
-    "Comment j'intègre l'IA dans mon workflow de développeur — contexte, règles de code, limites à ne pas franchir. Un retour d'expérience concret sur l'IA comme outil, pas comme pilote.",
+    "Comment j'intégrais l'IA dans mon workflow début 2026 : contexte, règles de code, limites à ne pas franchir. Un témoignage daté, relu à la lumière de 2026.",
   date: "2026-01-02",
-  tags: ["IA", "développement web", "workflow développeur"],
+  category: "artificial-intelligence",
+  format: "experience",
+  tags: ["IA", "workflow développeur", "développement web"],
+  relatedArticles: ["ia-copilote-developpement-neuf-mois-plus-tard"],
   coverImage:
     "/blog/ia-developpement-web-workflow-coder-sans-perdre-controle.jpg",
   content: `
+<div class="note">
+  <p><strong>Un témoignage daté.</strong> Cet article décrit ma pratique de janvier 2026, que je conserve telle quelle. Mon workflow a depuis changé de niveau d'abstraction : le récit de cette évolution est dans <a href="/articles/ia-copilote-developpement-neuf-mois-plus-tard">« 9 mois plus tard : l'IA est devenue mon copilote »</a>.</p>
+</div>
 <p>Je n'utilise pas l'IA pour aller plus vite. Je l'utilise surtout au début et pendant le développement, quand tout n'est pas encore clair.</p>
 <p>Au début, pour poser les bases : comprendre le problème, structurer l'idée, éviter de partir dans une mauvaise direction. Pendant, pour tester la solidité d'une implémentation existante, reformuler une logique ou vérifier que je n'oublie rien. Une fois le code en place, je reprends la main. J'ajuste, je simplifie, j'optimise.</p>
 

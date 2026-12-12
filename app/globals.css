@@ -191,6 +191,13 @@
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
 }
+.prose-blog h4 {
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
 .prose-blog a {
   color: var(--blue-400);
   text-decoration: underline;
@@ -224,12 +231,55 @@
   overflow-x: auto;
   margin-bottom: 1.25rem;
 }
+.prose-blog pre {
+  line-height: 1.55;
+}
+.prose-blog pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: 0.8125rem;
+}
 .prose-blog blockquote {
   border-left: 3px solid var(--blue-400);
   padding-left: 1rem;
   color: oklch(0.6 0 0);
   font-style: italic;
   margin-bottom: 1.25rem;
+}
+
+.prose-blog .table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+}
+.prose-blog table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.prose-blog th,
+.prose-blog td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-blog th {
+  color: white;
+  font-weight: 600;
+  background: var(--surface-1);
+}
+.prose-blog .note {
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--blue-400);
+  border-radius: 0.5rem;
+  background: var(--surface-1);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.prose-blog .note p:last-child {
+  margin-bottom: 0;
 }
 
 /* Global decorative background (see src/components/layout/app-background.tsx) */

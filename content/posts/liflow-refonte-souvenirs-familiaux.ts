@@ -6,10 +6,18 @@ const post: PostData = {
   description:
     "Comment devenir père m'a amené à jeter la moitié de mon SaaS et à recentrer Liflow sur une seule idée : garder les moments qui comptent.",
   date: "2026-05-16",
-  tags: ["Liflow", "SaaS", "design produit", "retour d'expérience"],
+  category: "product-entrepreneurship",
+  format: "experience",
+  tags: ["Liflow", "SaaS", "design produit", "refactoring"],
+  relatedArticles: [
+    "creer-application-saas-retour-experience-liflow",
+    "nextjs-16-recommencer-application-saas-zero",
+  ],
   coverImage: "/blog/liflow-refonte-souvenirs-familiaux.jpg",
   content: `
 <p>Ces derniers mois, ma vie personnelle a beaucoup changé. Et sans vraiment m'en rendre compte, ça a complètement changé ma façon de voir Liflow.</p>
+
+<p>Pour situer cette refonte : la première version de Liflow, centrée sur le partage par capsules, est racontée dans <a href="/articles/creer-application-saas-retour-experience-liflow">Créer une application SaaS de A à Z</a>, puis le projet a été recommencé de zéro dans <a href="/articles/nextjs-16-recommencer-application-saas-zero">Next.js 16 : pourquoi j'ai recommencé mon application SaaS de zéro</a>. Cet article est la troisième étape : le recentrage du produit lui-même.</p>
 
 <h2>Au départ, un SaaS comme les autres</h2>
 <p>Quand j'ai commencé Liflow, je construisais surtout un outil. Il y avait beaucoup d'idées, beaucoup de fonctionnalités, beaucoup de possibilités. Des capsules, de l'organisation, du partage, des espaces, de l'IA un peu partout…</p>
@@ -38,6 +46,7 @@ const post: PostData = {
 <h2>Ce que ça m'a rappelé</h2>
 <p>Cette refonte m'a confirmé quelque chose d'important : ajouter des fonctionnalités est facile. Construire une expérience simple et cohérente est beaucoup plus difficile. On a tendance à confondre les deux.</p>
 <p>Pour la première fois depuis le début du projet, j'ai l'impression de construire le bon Liflow. Et surtout, un produit qui me ressemble vraiment.</p>
+<p>Pour voir le produit tel qu'il est aujourd'hui, sa présentation complète est sur <a href="/projects/liflow">la page du projet Liflow</a>.</p>
   `.trim(),
 };
 
