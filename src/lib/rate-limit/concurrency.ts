@@ -1,5 +1,5 @@
 import { logError, logWarn } from "@infralens-lib/log";
-import { getRedis } from "./client";
+import { getRedis, isProductionDeployment } from "./client";
 import type { ConcurrencyResult } from "./types";
 
 let warnedNotConfigured = false;
@@ -30,6 +30,16 @@ export async function acquireConcurrencySlot(options: {
 
   const redis = getRedis();
   if (!redis) {
+    if (isProductionDeployment()) {
+      if (!warnedNotConfigured) {
+        warnedNotConfigured = true;
+        logError({ event: "rate_limit_misconfigured", resource });
+      }
+      return {
+        result: { allowed: false, limit: maxConcurrent },
+        release: noop,
+      };
+    }
     if (!warnedNotConfigured) {
       warnedNotConfigured = true;
       logWarn({ event: "rate_limit_not_configured" });

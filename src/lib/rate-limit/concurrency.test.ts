@@ -6,7 +6,10 @@ vi.mock("@infralens-lib/log", () => ({ logWarn, logError }));
 
 async function freshAcquire(getRedis: () => unknown) {
   vi.resetModules();
-  vi.doMock("./client", () => ({ getRedis }));
+  vi.doMock("./client", () => ({
+    getRedis,
+    isProductionDeployment: () => process.env.VERCEL_ENV === "production",
+  }));
   const mod = await import("./concurrency");
   return mod.acquireConcurrencySlot;
 }
@@ -33,6 +36,24 @@ describe("acquireConcurrencySlot", () => {
     expect(logWarn).toHaveBeenCalledWith({
       event: "rate_limit_not_configured",
     });
+  });
+
+  it("fails closed and logs an error on a production deployment without Upstash", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    try {
+      const acquireConcurrencySlot = await freshAcquire(() => null);
+
+      const { result } = await acquireConcurrencySlot(options);
+
+      expect(result).toEqual({ allowed: false, limit: 4 });
+      expect(logError).toHaveBeenCalledWith({
+        event: "rate_limit_misconfigured",
+        resource: "api-studio",
+      });
+      expect(logWarn).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("grants a slot under the limit, sets a TTL on the first acquisition, and releases via decr", async () => {

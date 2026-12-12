@@ -1,5 +1,6 @@
 import { logError, logWarn } from "@infralens-lib/log";
 import type { Ratelimit } from "@upstash/ratelimit";
+import { isProductionDeployment } from "./client";
 import { getPolicyLimiters, type PolicyName } from "./policies";
 import type { RateLimitResult } from "./types";
 
@@ -9,13 +10,22 @@ export type { RateLimitResult } from "./types";
 let warnedNotConfigured = false;
 
 /**
- * Allow-all fallback for the "Upstash isn't configured" state — this is the
- * normal state for local dev and for CI/e2e (which must never touch
- * production Redis, per the audit's testing guidance). Warns once per cold
- * start rather than once per request so a real production misconfiguration
- * is still observable without flooding the logs.
+ * The "Upstash isn't configured" state. Allow-all for local dev and for
+ * CI/e2e/preview (which must never touch production Redis, per the audit's
+ * testing guidance), but fail closed on a production deployment: a missing
+ * credential there is a misconfiguration, and silently running without
+ * limits would leave the outbound proxy features unprotected. Logs once per
+ * cold start rather than once per request.
  */
 function notConfiguredResult(): RateLimitResult {
+  if (isProductionDeployment()) {
+    if (!warnedNotConfigured) {
+      warnedNotConfigured = true;
+      logError({ event: "rate_limit_misconfigured" });
+    }
+    return backendErrorResult();
+  }
+
   if (!warnedNotConfigured) {
     warnedNotConfigured = true;
     logWarn({ event: "rate_limit_not_configured" });

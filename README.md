@@ -113,7 +113,10 @@ graceful fallback. Set them in `.env.local` to exercise the real behavior:
   submissions fail.
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` — enable real rate
   limiting (InfraLens, MetaLens, contact form, API Studio); without them,
-  the shared limiter (`src/lib/rate-limit/`) runs allow-all.
+  the shared limiter (`src/lib/rate-limit/`) runs allow-all locally, in CI
+  and on preview deployments, but refuses requests (and logs an error) on a
+  Vercel production deployment, where missing credentials are a
+  misconfiguration.
 
 ## Quality Checks
 

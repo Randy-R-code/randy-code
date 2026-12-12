@@ -10,6 +10,12 @@ const IPV4_EXTRA_BLOCKED_RANGES = [
   "240.0.0.0/4", // reserved (RFC 1112, "Class E")
 ].map((cidr) => new Address4(cidr));
 
+/** Deprecated IPv6 transition ranges that embed an IPv4 address `ip-address` doesn't unwrap — blocked outright rather than parsed. */
+const IPV6_EXTRA_BLOCKED_RANGES = [
+  "2002::/16", // 6to4 (RFC 3056, deprecated by RFC 7526)
+  "2001::/32", // Teredo (RFC 4380)
+].map((cidr) => new Address6(cidr));
+
 function isBlockedIpv4(address: Address4): boolean {
   return (
     address.isPrivate() ||
@@ -32,7 +38,8 @@ function isBlockedIpv6(address: Address6): boolean {
     address.isUnspecified() ||
     address.isCGNAT() ||
     address.isBroadcast() ||
-    address.isDocumentation()
+    address.isDocumentation() ||
+    IPV6_EXTRA_BLOCKED_RANGES.some((range) => address.isInSubnet(range))
   );
 }
 

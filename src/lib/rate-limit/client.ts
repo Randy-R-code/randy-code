@@ -22,6 +22,18 @@ export function parseCredentials(
   return { url, token };
 }
 
+/**
+ * True only on a Vercel *production* deployment. Deliberately not
+ * `NODE_ENV`: local dev, CI/e2e and preview deployments must keep running
+ * the allow-all fallback without Redis, so the "this must be configured"
+ * rule has to key off something only the real production deploy sets.
+ */
+export function isProductionDeployment(
+  raw: Record<string, string | undefined> = process.env,
+): boolean {
+  return raw.VERCEL_ENV === "production";
+}
+
 let cached: Redis | null | undefined;
 
 /** Lazy singleton — constructed once per server instance, on first use. */

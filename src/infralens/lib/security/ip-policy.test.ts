@@ -44,6 +44,13 @@ describe("isBlockedIp — IPv6", () => {
     ["::ffff:10.0.0.1", "IPv4-mapped RFC 1918 private"],
     ["::ffff:169.254.169.254", "IPv4-mapped cloud metadata"],
     ["[::1]", "bracketed loopback (as URL.hostname serializes it)"],
+    ["64:ff9b::7f00:1", "NAT64-embedded loopback"],
+    ["64:ff9b::a00:1", "NAT64-embedded RFC 1918 private"],
+    ["64:ff9b::a9fe:a9fe", "NAT64-embedded cloud metadata"],
+    ["2002:7f00:1::", "6to4-embedded loopback"],
+    ["2002:a00:1::", "6to4-embedded RFC 1918 private"],
+    ["2002:a9fe:a9fe::", "6to4-embedded cloud metadata"],
+    ["2001:0:4136:e378:8000:63bf:3fff:fdd2", "Teredo tunnel address"],
   ])("blocks %s (%s)", (ip) => {
     expect(isBlockedIp(ip)).toBe(true);
   });

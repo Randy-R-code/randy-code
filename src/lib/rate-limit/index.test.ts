@@ -44,6 +44,40 @@ describe("checkRateLimit", () => {
     });
   });
 
+  it("fails closed and logs an error on a production deployment without Upstash", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    try {
+      const checkRateLimit = await freshCheckRateLimit(() => null);
+
+      const first = await checkRateLimit("infralens", "1.2.3.4");
+      await checkRateLimit("infralens", "1.2.3.4");
+
+      expect(first.allowed).toBe(false);
+      expect(first.reason).toBe("backend_error");
+      expect(logError).toHaveBeenCalledTimes(1);
+      expect(logError).toHaveBeenCalledWith({
+        event: "rate_limit_misconfigured",
+      });
+      expect(logWarn).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("keeps the allow-all fallback on a preview deployment without Upstash", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    try {
+      const checkRateLimit = await freshCheckRateLimit(() => null);
+
+      const result = await checkRateLimit("infralens", "1.2.3.4");
+
+      expect(result.allowed).toBe(true);
+      expect(logError).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("allows the request and reports the tightest scope when every scope succeeds", async () => {
     const burst = fakeLimiter({
       success: true,

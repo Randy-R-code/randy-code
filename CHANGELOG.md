@@ -9,6 +9,17 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.4] — 2026-12-12
+
+### Security
+
+- On a production deployment, missing Upstash credentials now make the
+  shared rate limiter and the API Studio concurrency cap refuse requests
+  and log an error, instead of letting everything through. Local
+  development, CI and preview deployments keep the allow-all fallback.
+- The outbound address policy now also blocks 6to4 and Teredo IPv6
+  addresses, which can embed private IPv4 addresses.
+
 ## [1.19.3] — 2026-12-12
 
 ### Changed
