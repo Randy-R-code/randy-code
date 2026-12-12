@@ -9,6 +9,16 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.19.9] — 2026-12-12
+
+### Changed
+
+- Weekly dependency update: `framer-motion` 15 (animations), `nanoid` 6,
+  `vitest` 5, and the minor and patch group (Radix UI primitives,
+  `lucide-react`, `resend`, `shadcn`, `tailwind-merge`, Tailwind CSS 4.3.5,
+  `@vercel/speed-insights`, `@axe-core/playwright`, `@types/node` and
+  `@types/react`).
+
 ## [1.19.8] — 2026-12-12
 
 ### Changed
