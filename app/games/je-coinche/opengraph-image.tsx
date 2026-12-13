@@ -1,4 +1,5 @@
 import { renderToolOgImage } from "@/components/og/tool-og-image";
+import { brand } from "@/lib/brand";
 import { getGame } from "@/lib/games";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -57,7 +58,7 @@ export default async function Image() {
   return renderToolOgImage({
     title: game.name,
     tagline: game.tagline.fr,
-    color: game.accent ?? "#F2B544",
+    color: brand.colors.violet[400],
     iconNodes: GAMEPAD_ICON,
     label: "Games Arcade",
     preview,

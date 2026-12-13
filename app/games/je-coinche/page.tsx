@@ -10,7 +10,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const game = getGame("je-coinche");
-const color = game?.accent ?? "#F2B544";
+const color = brand.colors.violet[400];
 
 export const metadata: Metadata = {
   title: "Je Coinche ! — Belote coinchée en ligne | Randy Code",

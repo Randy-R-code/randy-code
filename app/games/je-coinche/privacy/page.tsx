@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { getGame } from "@/lib/games";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
@@ -5,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const game = getGame("je-coinche");
-const color = game?.accent ?? "#F2B544";
+const color = brand.colors.violet[400];
 
 export const metadata: Metadata = {
   title: "Confidentialité — Je Coinche ! | Randy Code",
@@ -183,9 +184,9 @@ export default function JeCoinchePrivacyPage() {
             </li>
           </ul>
           <p>
-            Ces prestataires peuvent traiter des données en dehors de l&apos;Union
-            européenne, notamment aux États-Unis, dans le cadre des garanties
-            prévues par le RGPD.
+            Ces prestataires peuvent traiter des données en dehors de
+            l&apos;Union européenne, notamment aux États-Unis, dans le cadre des
+            garanties prévues par le RGPD.
           </p>
         </Block>
 
@@ -200,12 +201,12 @@ export default function JeCoinchePrivacyPage() {
 
         <Block title="Autorisations">
           <p>
-            Le jeu utilise la connexion Internet pour jouer en ligne, l&apos;état
-            du réseau pour détecter une déconnexion, la vibration pour le retour
-            haptique et le réglage audio de
-            l&apos;appareil pour les sons. Il n&apos;utilise ni la caméra, ni le
-            micro, ni la localisation, ni les contacts, ni le stockage partagé
-            de votre appareil.
+            Le jeu utilise la connexion Internet pour jouer en ligne,
+            l&apos;état du réseau pour détecter une déconnexion, la vibration
+            pour le retour haptique et le réglage audio de l&apos;appareil pour
+            les sons. Il n&apos;utilise ni la caméra, ni le micro, ni la
+            localisation, ni les contacts, ni le stockage partagé de votre
+            appareil.
           </p>
         </Block>
 

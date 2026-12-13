@@ -8,7 +8,6 @@ export interface Game {
   name: string;
   status: "available" | "coming-soon";
   languages: ("fr" | "en")[];
-  accent?: string;
   tagline: Localized;
   summary: Localized;
   genre: Localized;
@@ -116,7 +115,6 @@ export const games: Game[] = [
     name: "Je Coinche !",
     status: "coming-soon",
     languages: ["fr"],
-    accent: "#F2B544",
     tagline: { fr: "La coinche entre amis, où que vous soyez." },
     summary: {
       fr: "La belote coinchée en ligne : quatre joueurs, deux équipes, un salon privé accessible par un code. Sans inscription obligatoire, sans publicité.",
