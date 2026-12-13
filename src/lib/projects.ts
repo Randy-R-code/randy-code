@@ -338,6 +338,21 @@ export const projects: Project[] = [
     ],
     openSource: true,
     featured: false,
+    caseStudy: {
+      context:
+        "NativeProbe est ma première application mobile. Je voulais apprendre React Native et Expo en construisant quelque chose de réel, la publier sur Google Play, et la rendre open source dès le départ. Un playground de capacités d'appareil s'y prêtait bien : chaque écran touche une API native différente, du capteur à la biométrie.",
+      objectives:
+        "Apprendre le développement mobile de bout en bout, de l'idée à la publication sur le Play Store, avec un projet assez petit pour être terminé et assez concret pour être utile à d'autres développeurs.",
+      role: "Je conçois, développe et publie NativeProbe seul. Je me suis appuyé sur l'IA comme mentor pour apprendre React Native et Expo, tout en gardant la main sur chaque décision.",
+      solution:
+        "13 sondes interactives (appareil, écran, batterie, réseau, accéléromètre, gyroscope, magnétomètre, permissions, localisation, haptique, biométrie, liens profonds) et un rapport de capacités. Chaque sonde nomme l'API Expo utilisée, pour que l'application serve aussi de référence vivante. Disponible en français et en anglais, en thème clair et sombre.",
+      technicalChoices:
+        "Application Expo (SDK 57) avec expo-router et NativeWind. Un registre typé de sondes alimente l'écran d'accueil et le décompte des capacités disponibles. Les capacités non supportées s'affichent comme un état normal plutôt que d'être cachées ou simulées. Le rapport de capacités exclut par défaut la localisation précise, les contacts, le presse-papiers et les identifiants de suivi. L'application n'a ni compte, ni backend, ni télémétrie.",
+      difficulties:
+        "Le code n'était qu'une partie du travail : la mise en conformité Google Play a demandé presque autant de temps. Il faut passer par un test fermé de 14 jours avec 12 testeurs, attendre les validations et remplir des déclarations pour plusieurs points. Une permission Android `ACTIVITY_RECOGNITION`, ajoutée par `expo-sensors` pour un module que l'application n'utilise pas, imposait une déclaration « applications de santé » ; je l'ai retirée du manifeste. Côté Expo, 16 paquets étaient épinglés un patch trop bas, ce qui faisait échouer `expo-doctor`.",
+      learnings:
+        "J'ai surtout appris le développement mobile et tout le processus de publication sur la Google Play Console. Le délai et les déclarations sont la part que l'on sous-estime : les prévoir dès le début évite de découvrir un blocage la veille de la sortie.",
+    },
   },
   {
     slug: "specialiste-automobile",

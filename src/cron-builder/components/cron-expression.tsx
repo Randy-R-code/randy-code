@@ -2,6 +2,7 @@
 
 import { copyToClipboard } from "@/cron-builder/lib/clipboard";
 import { brand } from "@/lib/brand";
+import { track } from "@vercel/analytics";
 import { Check, Copy, RotateCcw, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -34,6 +35,7 @@ export function CronExpressionCard({
   async function handleCopy() {
     const ok = await copyToClipboard(rawExpression);
     if (!ok) return;
+    track("cron_expression_copied");
     setCopied(true);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => setCopied(false), 1500);

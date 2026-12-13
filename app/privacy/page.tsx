@@ -117,7 +117,13 @@ export default function ConfidentialitePage() {
           pages consultées, référents et informations agrégées
           (pays/appareil/navigateur), collectées par Vercel sans cookies tiers
           et avec une identification visiteur anonymisée et effacée sous 24h,
-          pour comprendre l&apos;usage du site.
+          pour comprendre l&apos;usage du site. Quelques événements anonymes
+          sont aussi comptés : envoi réussi du formulaire de contact,
+          utilisation d&apos;un outil (InfraLens, MetaLens, API Studio, Cron
+          Builder, JSON Studio) et, pour JSON Studio, le type d&apos;action
+          (formater, minifier, copier, télécharger). Seul le nom de
+          l&apos;événement est enregistré : jamais le contenu du message, les
+          URL analysées, les requêtes ou les données saisies.
         </p>
         <p>
           <span className="font-medium text-zinc-200">Speed Insights</span> —

@@ -12,6 +12,7 @@ import { parseJson } from "@/json-studio/lib/parse";
 import { SAMPLE_JSON } from "@/json-studio/lib/sample";
 import { computeStats } from "@/json-studio/lib/stats";
 import { useStoredContent } from "@/json-studio/lib/storage";
+import { track } from "@vercel/analytics";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 function isJsonFile(file: File): boolean {
@@ -60,12 +61,14 @@ export function JsonStudio() {
 
   function handleFormat() {
     if (!parseResult?.success) return;
+    track("json_studio_used", { action: "format" });
     setContent(formatJson(parseResult.value));
     editorRef.current?.focus();
   }
 
   function handleMinify() {
     if (!parseResult?.success) return;
+    track("json_studio_used", { action: "minify" });
     setContent(minifyJson(parseResult.value));
     editorRef.current?.focus();
   }
@@ -73,6 +76,7 @@ export function JsonStudio() {
   async function handleCopy() {
     const ok = await copyToClipboard(content);
     if (!ok) return;
+    track("json_studio_used", { action: "copy" });
     setCopied(true);
     if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
     copyTimeoutRef.current = setTimeout(() => setCopied(false), 1500);
@@ -92,6 +96,7 @@ export function JsonStudio() {
 
   function handleDownload() {
     if (!parseResult?.success) return;
+    track("json_studio_used", { action: "download" });
     downloadJson(formatJson(parseResult.value), fileName ?? "data.json");
   }
 

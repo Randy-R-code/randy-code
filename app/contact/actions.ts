@@ -2,6 +2,7 @@
 
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIdentifier } from "@/lib/rate-limit/identifier";
+import { track } from "@vercel/analytics/server";
 import { headers } from "next/headers";
 import { Resend } from "resend";
 
@@ -88,6 +89,8 @@ export async function sendContact(
   if (resendError) {
     return { error: "Une erreur est survenue. Réessayez plus tard." };
   }
+
+  await track("contact_sent");
 
   return { success: true };
 }

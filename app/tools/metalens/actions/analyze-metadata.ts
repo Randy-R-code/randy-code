@@ -17,6 +17,7 @@ import { isSecurityError } from "@infralens-lib/security/errors";
 import { resolveValidatedTarget } from "@infralens-lib/security/resolve-target";
 import { readBodyText, safeFetch } from "@infralens-lib/security/safe-fetch";
 import { normalizeTarget } from "@infralens-lib/security/target";
+import { track } from "@vercel/analytics/server";
 import { headers } from "next/headers";
 
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
@@ -141,6 +142,7 @@ export async function analyzeMetadata(
     });
 
     logInfo({ event: "metalens_analysis_succeeded" });
+    await track("metalens_analysis_completed");
     return { ok: true, data };
   } catch (error) {
     if (isSecurityError(error)) {

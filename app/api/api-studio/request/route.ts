@@ -10,6 +10,7 @@ import type { ErrorKind } from "@/api-studio/lib/types";
 import { checkRateLimit, type RateLimitResult } from "@/lib/rate-limit";
 import { acquireConcurrencySlot } from "@/lib/rate-limit/concurrency";
 import { getClientIdentifier } from "@/lib/rate-limit/identifier";
+import { track } from "@vercel/analytics/server";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -101,6 +102,7 @@ export async function POST(request: Request) {
     }
 
     const result = await executeRequest(parsed, request.signal);
+    if (result.ok) await track("api_studio_request_sent");
     return NextResponse.json(result, {
       status: result.ok ? 200 : statusForKind(result.kind),
     });

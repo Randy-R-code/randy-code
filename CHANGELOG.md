@@ -9,6 +9,26 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.21.0] — 2026-12-13
+
+### Added
+
+- **Anonymous usage events** — Vercel Web Analytics now counts a few events
+  without any content: a successful contact message, a completed MetaLens
+  analysis, a sent API Studio request, a copied Cron Builder expression and
+  the JSON Studio actions (format, minify, copy, download). Only the event
+  name is recorded, never a message, a scanned URL, a request or typed data.
+
+- **NativeProbe case study** — the NativeProbe page now tells the story of a
+  first mobile app and first Google Play publication: context, technical
+  choices, the Play Console process and what was learned.
+
+### Changed
+
+- The privacy page lists these events, and the InfraLens privacy page no
+  longer claims that no analytics is involved: it now describes the anonymous
+  scan count.
+
 ## [1.20.0] — 2026-12-12
 
 ### Changed

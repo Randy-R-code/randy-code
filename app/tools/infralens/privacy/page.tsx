@@ -189,11 +189,12 @@ export default function PrivacyPage() {
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-muted-foreground">
                 <p>
-                  No analytics scripts, no ad trackers, no cookies used for
-                  identification, no account system, no persistent server-side
-                  storage of your analyses. Server logs are limited to
-                  operational fields (event name, duration, error category) —
-                  never a full URL, raw headers, or your IP.
+                  No ad trackers, no cookies used for identification, only an
+                  anonymous count that a scan was completed (via Vercel Web
+                  Analytics, never the scanned domain), no account system, no
+                  persistent server-side storage of your analyses. Server logs
+                  are limited to operational fields (event name, duration, error
+                  category) — never a full URL, raw headers, or your IP.
                 </p>
               </CardContent>
             </Card>
