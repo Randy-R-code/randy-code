@@ -25,6 +25,7 @@ export interface Game {
   }[];
   stores: { googlePlay?: string; appStore?: string };
   privacyReviewed: boolean;
+  articleSlug?: string;
 }
 
 export const games: Game[] = [
@@ -108,6 +109,7 @@ export const games: Game[] = [
         "https://play.google.com/store/apps/details?id=com.randycode.asitshouldbe",
     },
     privacyReviewed: true,
+    articleSlug: "separer-moteur-jeu-interface",
   },
   {
     slug: "je-coinche",
@@ -179,6 +181,7 @@ export const games: Game[] = [
     ],
     stores: {},
     privacyReviewed: true,
+    articleSlug: "separer-moteur-jeu-interface",
   },
 ];
 

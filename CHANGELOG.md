@@ -9,6 +9,23 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.21.1] — 2026-12-13
+
+### Added
+
+- **Two new articles** — a guide to publishing a first Android application
+  with Expo and Google Play (builds, signing, declarations, the closed test),
+  and a technical article on separating a game's rules engine from its
+  interface, drawn from As It Should Be and Je Coinche !. The new tags and
+  covers are in place, the NativeProbe card links to the guide, and the game
+  pages link to the engine article through a new "Behind the scenes" section.
+
+### Changed
+
+- The home page now shows four articles in two columns, and the "À la une"
+  section of the articles page holds four featured articles, so both grids
+  are balanced.
+
 ## [1.21.0] — 2026-12-13
 
 ### Added

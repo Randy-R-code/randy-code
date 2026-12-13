@@ -18,7 +18,7 @@ const featuredProjects = getFeaturedProjects();
 const landingArticles = [
   ...posts.filter((p) => p.featured),
   ...posts.filter((p) => !p.featured),
-].slice(0, 3);
+].slice(0, 4);
 
 const color = brand.colors.blue[400];
 const toolsColor = brand.colors.green[500];
@@ -268,7 +268,7 @@ export default function Home() {
               Tous les articles →
             </Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             {landingArticles.map((post) => (
               <Link
                 key={post.slug}
@@ -289,7 +289,7 @@ export default function Home() {
                         alt=""
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width: 640px) 100vw, 33vw"
+                        sizes="(max-width: 640px) 100vw, 50vw"
                       />
                     </div>
                   )}

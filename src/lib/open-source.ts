@@ -38,5 +38,6 @@ export const openSourceProjects: OpenSourceProject[] = [
     playStoreUrl:
       "https://play.google.com/store/apps/details?id=com.randycode.nativeprobe",
     projectSlug: "nativeprobe",
+    articleSlug: "publier-application-android-expo-google-play",
   },
 ];

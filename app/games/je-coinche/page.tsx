@@ -1,3 +1,4 @@
+import { GameArticleLink } from "@/components/games/game-article-link";
 import { GameScreenshots } from "@/components/games/game-screenshots";
 import { brand } from "@/lib/brand";
 import { gameStatusLabel, getGame } from "@/lib/games";
@@ -232,6 +233,16 @@ export default function JeCoinchePage() {
             </p>
           </div>
         </Section>
+
+        {game.articleSlug && (
+          <Section title="Dans les coulisses">
+            <GameArticleLink
+              slug={game.articleSlug}
+              color={color}
+              readLabel="Lire l'article"
+            />
+          </Section>
+        )}
 
         <footer
           className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-xs text-zinc-400"

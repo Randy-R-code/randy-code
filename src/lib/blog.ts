@@ -15,7 +15,9 @@ import aiDev from "../../content/posts/ia-developpement-web-workflow-coder-sans-
 import infralens from "../../content/posts/infralens-outil-open-source-analyse-performance-web";
 import liflowRefonte from "../../content/posts/liflow-refonte-souvenirs-familiaux";
 import rebuilding from "../../content/posts/nextjs-16-recommencer-application-saas-zero";
+import publierAndroid from "../../content/posts/publier-application-android-expo-google-play";
 import ssrf from "../../content/posts/securiser-analyseur-url-contre-ssrf";
+import separerMoteur from "../../content/posts/separer-moteur-jeu-interface";
 
 export interface BlogPost {
   slug: string;
@@ -52,6 +54,8 @@ function computeReadingTime(html: string): number {
 
 // Pour ajouter un article : créer content/posts/[slug].ts et l'importer ici
 const rawPosts: PostData[] = [
+  publierAndroid,
+  separerMoteur,
   copilote,
   ossProjets,
   ssrf,

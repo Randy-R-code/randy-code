@@ -1,3 +1,4 @@
+import { GameArticleLink } from "@/components/games/game-article-link";
 import {
   GameLanguageProvider,
   L,
@@ -405,6 +406,20 @@ export default function AsItShouldBePage() {
               )}
             </div>
           </Section>
+
+          {game.articleSlug && (
+            <Section
+              title={<L fr="Dans les coulisses" en="Behind the scenes" />}
+            >
+              <GameArticleLink
+                slug={game.articleSlug}
+                color={color}
+                readLabel={
+                  <L fr="Lire l'article" en="Read the article (in French)" />
+                }
+              />
+            </Section>
+          )}
 
           <footer
             className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-xs text-zinc-400"
