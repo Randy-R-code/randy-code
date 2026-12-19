@@ -10,7 +10,7 @@ import { brand } from "@/lib/brand";
 import { games } from "@/lib/games";
 import { getFeaturedProjects, statusLabel } from "@/lib/projects";
 import { tools } from "@/lib/tools";
-import { Clock, ExternalLink, Wrench } from "lucide-react";
+import { Check, Clock, ExternalLink, ScanSearch, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,8 +20,19 @@ const landingArticles = [
   ...posts.filter((p) => !p.featured),
 ].slice(0, 4);
 
+const [infralens, ...otherTools] = tools;
+const INFRALENS_CHECKS = [
+  "DNS",
+  "TLS",
+  "Headers HTTP",
+  "Sécurité",
+  "Infrastructure",
+  "Robots & sitemap",
+];
+
 const color = brand.colors.blue[400];
 const toolsColor = brand.colors.green[500];
+const gamesColor = brand.colors.violet[400];
 
 export default function Home() {
   return (
@@ -206,7 +217,16 @@ export default function Home() {
 
         {/* Jeux */}
         <section className="mt-16">
-          <h2 className="mb-6 text-xl font-semibold text-white">Jeux</h2>
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 className="text-xl font-semibold text-white">Jeux</h2>
+            <Link
+              href="/games"
+              className="shrink-0 text-xs font-medium transition-opacity hover:opacity-80"
+              style={{ color: gamesColor }}
+            >
+              Tous les jeux →
+            </Link>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             {games.map((game) => (
               <GameCard key={game.slug} game={game} />
@@ -216,41 +236,112 @@ export default function Home() {
 
         {/* Outils développeur */}
         <section className="mt-16">
-          <h2 className="mb-6 text-xl font-semibold text-white">
-            Outils développeur
-          </h2>
-          <div
-            className="flex flex-col gap-4 rounded-xl border p-6 sm:flex-row sm:items-center sm:justify-between"
-            style={{
-              borderColor: `${toolsColor}30`,
-              background: brand.colors.surface[2],
-            }}
-          >
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-300">
-              {tools.map((tool, i) => (
-                <span key={tool.slug} className="contents">
-                  <Link href={tool.href} className="hover:text-white">
-                    {tool.name}
-                  </Link>
-                  {i < tools.length - 1 && (
-                    <span aria-hidden="true" className="text-zinc-600">
-                      ·
-                    </span>
-                  )}
-                </span>
-              ))}
-            </p>
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 className="text-xl font-semibold text-white">
+              Outils développeur
+            </h2>
             <Link
               href="/tools"
-              className="inline-flex shrink-0 self-start items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-200 hover:brightness-125 sm:self-auto"
-              style={{
-                borderColor: `${toolsColor}30`,
-                backgroundColor: `${toolsColor}0d`,
-                color: toolsColor,
-              }}
+              className="shrink-0 text-xs font-medium transition-opacity hover:opacity-80"
+              style={{ color: toolsColor }}
             >
-              Explorer les outils →
+              Tous les outils →
             </Link>
+          </div>
+
+          <div
+            className="grid gap-6 rounded-xl border p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center"
+            style={{
+              borderColor: `${toolsColor}60`,
+              background: `radial-gradient(circle at top left, ${toolsColor}1f, transparent 60%), ${brand.colors.surface[2]}`,
+            }}
+          >
+            <div>
+              <div className="flex items-center gap-4">
+                {infralens.logo && (
+                  <Image
+                    src={infralens.logo.src}
+                    alt={infralens.logo.alt}
+                    width={56}
+                    height={56}
+                    className="shrink-0"
+                  />
+                )}
+                <div>
+                  <h3 className="text-2xl font-bold text-white">
+                    {infralens.name}
+                  </h3>
+                  <p
+                    className="text-[10px] font-semibold uppercase tracking-wider"
+                    style={{ color: toolsColor }}
+                  >
+                    Open Source
+                  </p>
+                </div>
+              </div>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300">
+                {infralens.description}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <Link
+                  href={infralens.href}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-85"
+                  style={{ backgroundColor: toolsColor }}
+                >
+                  <ScanSearch size={15} aria-hidden="true" />
+                  Analyser un site
+                </Link>
+                {infralens.caseStudyHref && (
+                  <Link
+                    href={infralens.caseStudyHref}
+                    className="text-xs font-medium text-zinc-300 hover:text-white"
+                  >
+                    Étude de cas →
+                  </Link>
+                )}
+              </div>
+            </div>
+            <ul className="grid grid-cols-2 gap-2">
+              {INFRALENS_CHECKS.map((check) => (
+                <li
+                  key={check}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-medium text-zinc-300"
+                  style={{ background: brand.colors.surface[3] }}
+                >
+                  <Check
+                    size={13}
+                    aria-hidden="true"
+                    className="shrink-0"
+                    style={{ color: toolsColor }}
+                  />
+                  {check}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-4">
+            {otherTools.map((tool) => (
+              <Link
+                key={tool.slug}
+                href={tool.href}
+                className="flex items-center gap-2.5 rounded-xl border p-4 text-sm font-medium text-zinc-300 transition-all duration-200 hover:text-white hover:brightness-125"
+                style={{
+                  borderColor: `${toolsColor}30`,
+                  background: brand.colors.surface[2],
+                }}
+              >
+                {tool.icon && (
+                  <tool.icon
+                    size={16}
+                    aria-hidden="true"
+                    className="shrink-0"
+                    style={{ color: toolsColor }}
+                  />
+                )}
+                {tool.name}
+              </Link>
+            ))}
           </div>
         </section>
 

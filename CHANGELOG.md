@@ -9,6 +9,15 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.21.2] — 2026-12-19
+
+### Changed
+
+- **Developer tools on the home page** — InfraLens now has a highlighted card
+  with a direct call to analyze a site, and the other tools are shown as
+  individual tiles.
+- The games section of the home page links to all games.
+
 ## [1.21.1] — 2026-12-13
 
 ### Added
