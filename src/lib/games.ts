@@ -48,8 +48,8 @@ export const games: Game[] = [
     technologies: ["React Native", "Expo", "TypeScript"],
     banner: {
       src: "/games/as-it-should-be/banner.jpg",
-      width: 1932,
-      height: 814,
+      width: 1933,
+      height: 813,
     },
     screenshots: [
       {
