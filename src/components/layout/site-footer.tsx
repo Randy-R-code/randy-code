@@ -201,6 +201,7 @@ export function SiteFooter() {
           alt=""
           width={1233}
           height={300}
+          loading="eager"
           className="w-full opacity-[0.06]"
         />
       </div>
