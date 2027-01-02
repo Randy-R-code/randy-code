@@ -181,6 +181,29 @@ export const games: Game[] = [
     privacyReviewed: true,
     articleSlug: "separer-moteur-jeu-interface",
   },
+  {
+    slug: "dual-mystery",
+    name: "Dual Mystery",
+    status: "available",
+    languages: ["fr"],
+    tagline: {
+      fr: "Deux équipes. Deux perspectives. Une seule vérité.",
+    },
+    summary: {
+      fr: "Un jeu d'enquête familial à jouer sur deux téléphones : deux équipes, des indices privés, des mini-défis et une accusation finale. Gratuit, sans compte, dans le navigateur.",
+    },
+    genre: { fr: "Jeu d'enquête familial", en: "Family mystery game" },
+    symbol: { src: "/games/dual-mystery/icon.png", alt: "" },
+    technologies: ["TanStack Start", "Convex", "TypeScript"],
+    banner: {
+      src: "/games/dual-mystery/banner.jpg",
+      width: 1933,
+      height: 813,
+    },
+    screenshots: [],
+    stores: {},
+    privacyReviewed: true,
+  },
 ];
 
 export function getGame(slug: string): Game | undefined {

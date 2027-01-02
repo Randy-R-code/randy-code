@@ -9,6 +9,22 @@ InfraLens's history as a standalone product (2026-01-06 to 2026-08-10) is
 frozen in [`docs/infralens/CHANGELOG.md`](docs/infralens/CHANGELOG.md).
 InfraLens changes since its native migration are recorded here.
 
+## [1.22.0] — 2027-01-02
+
+### Added
+
+- **Dual Mystery** — a fourth Games Arcade entry: a French family mystery game
+  played on two phones in the browser, with its own page (how it plays, the
+  seven mini-challenges, the three dossiers), a share image and a privacy
+  policy. It links to the live game and has no screenshots yet.
+
+### Changed
+
+- As It Should Be now has a highlighted card on the home page and the Games
+  Arcade, with the other games side by side below it.
+- The Games Arcade, Lab and structured data copy now cover three games,
+  including one that is played in the browser rather than installed.
+
 ## [1.21.2] — 2026-12-19
 
 ### Changed

@@ -1,3 +1,4 @@
+import { FeaturedGameCard } from "@/components/games/featured-game-card";
 import { GameCard } from "@/components/games/game-card";
 import { GitHubIcon } from "@/components/github-icon";
 import { HeroText } from "@/components/hero-text";
@@ -29,6 +30,8 @@ const INFRALENS_CHECKS = [
   "Infrastructure",
   "Robots & sitemap",
 ];
+
+const [flagshipGame, ...otherGames] = games;
 
 const color = brand.colors.blue[400];
 const toolsColor = brand.colors.green[500];
@@ -227,8 +230,10 @@ export default function Home() {
               Tous les jeux →
             </Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-            {games.map((game) => (
+          <FeaturedGameCard game={flagshipGame} />
+
+          <div className="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
+            {otherGames.map((game) => (
               <GameCard key={game.slug} game={game} />
             ))}
           </div>

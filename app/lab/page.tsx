@@ -41,7 +41,7 @@ const experiments = [
     status: "Disponible",
     statusColor: brand.colors.blue[400],
     tags: ["React Native", "Expo", "Convex", "TypeScript"],
-    desc: "Exploration du développement de jeux mobiles, de la conception à la publication : gameplay, progression, game feel, identité visuelle et mise en ligne sur les stores. Deux jeux en sont nés : As It Should Be, un puzzle de logique disponible sur Google Play, et Je Coinche !, une belote coinchée multijoueur en ligne, bientôt disponible.",
+    desc: "Exploration du développement de jeux mobiles, de la conception à la publication : gameplay, progression, game feel, identité visuelle et mise en ligne sur les stores. Trois jeux en sont nés : As It Should Be, un puzzle de logique disponible sur Google Play, Je Coinche !, une belote coinchée multijoueur en ligne, bientôt disponible, et Dual Mystery, un jeu d'enquête familial jouable dans le navigateur.",
     link: {
       href: "/games",
       label: "Découvrir les jeux",
