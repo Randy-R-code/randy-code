@@ -2,9 +2,10 @@ import { GitHubIcon } from "@/components/github-icon";
 import { PageShell } from "@/components/layout/page-shell";
 import { PlayStoreIcon } from "@/components/play-store-icon";
 import { ProjectLogo } from "@/components/project-logo";
+import { ProjectShowcaseCard } from "@/components/projects/project-showcase-card";
 import { brand } from "@/lib/brand";
 import { openSourceProjects } from "@/lib/open-source";
-import { projects, statusLabel } from "@/lib/projects";
+import { getProject, projects, statusLabel } from "@/lib/projects";
 import { ExternalLink, Package, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -19,8 +20,12 @@ export const metadata: Metadata = {
 const openSourceSlugs = new Set(
   openSourceProjects.map((project) => project.projectSlug),
 );
-const listedProjects = projects.filter(
+const [flagshipProject, ...listedProjects] = projects.filter(
   (project) => !openSourceSlugs.has(project.slug),
+);
+const flagshipOpenSource = getProject("infralens");
+const otherOpenSourceProjects = openSourceProjects.filter(
+  (project) => project.projectSlug !== "infralens",
 );
 
 export default function ProjectsPage() {
@@ -32,7 +37,9 @@ export default function ProjectsPage() {
       color={brand.colors.blue[400]}
       icon="building2"
     >
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+      <ProjectShowcaseCard project={flagshipProject} />
+
+      <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-2 md:gap-6">
         {listedProjects.map((project) => {
           const cardColor =
             project.type === "tool"
@@ -199,8 +206,13 @@ export default function ProjectsPage() {
           Des projets et packages publics conçus pour être utilisés, explorés et
           contribués.
         </p>
+        {flagshipOpenSource && (
+          <div className="mb-4 md:mb-6">
+            <ProjectShowcaseCard project={flagshipOpenSource} />
+          </div>
+        )}
         <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-          {openSourceProjects.map((project) => (
+          {otherOpenSourceProjects.map((project) => (
             <div
               key={project.name}
               className="flex flex-col gap-3 rounded-xl border p-5"

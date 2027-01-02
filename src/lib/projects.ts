@@ -87,6 +87,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "TypeScript", "Node.js", "Vercel"],
     projectUrl: "https://randy-code.dev/tools/infralens",
     logo: { src: "/infralens/brand/logo-symbol.png", alt: "", padded: true },
+    repositoryUrl: "https://github.com/Randy-R-code/randy-code",
     openSource: true,
     featured: false,
     relatedArticleSlug: "securiser-analyseur-url-contre-ssrf",

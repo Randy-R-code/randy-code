@@ -22,6 +22,10 @@ InfraLens changes since its native migration are recorded here.
 
 - As It Should Be now has a highlighted card on the home page and the Games
   Arcade, with the other games side by side below it.
+- Liflow and InfraLens get the same treatment: highlighted cards on the home
+  page, InfraLens also leading the tools page. On the projects page Liflow
+  opens the list in a full-width card, and InfraLens moves to the Open Source
+  section with its own card and a link to the source code.
 - The Games Arcade, Lab and structured data copy now cover three games,
   including one that is played in the browser rather than installed.
 

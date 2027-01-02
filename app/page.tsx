@@ -5,31 +5,31 @@ import { HeroText } from "@/components/hero-text";
 import { WorldMap } from "@/components/map/world-map";
 import { PlayStoreIcon } from "@/components/play-store-icon";
 import { ProjectLogo } from "@/components/project-logo";
+import { FeaturedProjectCard } from "@/components/projects/featured-project-card";
+import { FeaturedToolCard } from "@/components/tools/featured-tool-card";
 import { posts } from "@/lib/blog";
 import { getCategoryLabel } from "@/lib/blog-meta";
 import { brand } from "@/lib/brand";
 import { games } from "@/lib/games";
 import { getFeaturedProjects, statusLabel } from "@/lib/projects";
 import { tools } from "@/lib/tools";
-import { Check, Clock, ExternalLink, ScanSearch, Wrench } from "lucide-react";
+import { Clock, ExternalLink, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const featuredProjects = getFeaturedProjects();
+const [flagshipProject, ...otherProjects] = getFeaturedProjects();
+const flagshipProjectHighlights = [
+  "Timeline familiale privée",
+  "Daily Memory",
+  "Récit mensuel par IA",
+  "Partage par lien révocable",
+];
 const landingArticles = [
   ...posts.filter((p) => p.featured),
   ...posts.filter((p) => !p.featured),
 ].slice(0, 4);
 
 const [infralens, ...otherTools] = tools;
-const INFRALENS_CHECKS = [
-  "DNS",
-  "TLS",
-  "Headers HTTP",
-  "Sécurité",
-  "Infrastructure",
-  "Robots & sitemap",
-];
 
 const [flagshipGame, ...otherGames] = games;
 
@@ -84,8 +84,13 @@ export default function Home() {
               Tous les projets →
             </Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-            {featuredProjects.map((project) => {
+          <FeaturedProjectCard
+            project={flagshipProject}
+            highlights={flagshipProjectHighlights}
+          />
+
+          <div className="mt-3 grid gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-3">
+            {otherProjects.map((project) => {
               const cardColor = project.type === "tool" ? toolsColor : color;
               return (
                 <div
@@ -254,76 +259,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div
-            className="grid gap-6 rounded-xl border p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center"
-            style={{
-              borderColor: `${toolsColor}60`,
-              background: `radial-gradient(circle at top left, ${toolsColor}1f, transparent 60%), ${brand.colors.surface[2]}`,
-            }}
-          >
-            <div>
-              <div className="flex items-center gap-4">
-                {infralens.logo && (
-                  <Image
-                    src={infralens.logo.src}
-                    alt={infralens.logo.alt}
-                    width={56}
-                    height={56}
-                    className="shrink-0"
-                  />
-                )}
-                <div>
-                  <h3 className="text-2xl font-bold text-white">
-                    {infralens.name}
-                  </h3>
-                  <p
-                    className="text-[10px] font-semibold uppercase tracking-wider"
-                    style={{ color: toolsColor }}
-                  >
-                    Open Source
-                  </p>
-                </div>
-              </div>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300">
-                {infralens.description}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Link
-                  href={infralens.href}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-85"
-                  style={{ backgroundColor: toolsColor }}
-                >
-                  <ScanSearch size={15} aria-hidden="true" />
-                  Analyser un site
-                </Link>
-                {infralens.caseStudyHref && (
-                  <Link
-                    href={infralens.caseStudyHref}
-                    className="text-xs font-medium text-zinc-300 hover:text-white"
-                  >
-                    Étude de cas →
-                  </Link>
-                )}
-              </div>
-            </div>
-            <ul className="grid grid-cols-2 gap-2">
-              {INFRALENS_CHECKS.map((check) => (
-                <li
-                  key={check}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-medium text-zinc-300"
-                  style={{ background: brand.colors.surface[3] }}
-                >
-                  <Check
-                    size={13}
-                    aria-hidden="true"
-                    className="shrink-0"
-                    style={{ color: toolsColor }}
-                  />
-                  {check}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <FeaturedToolCard tool={infralens} />
 
           <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-4">
             {otherTools.map((tool) => (

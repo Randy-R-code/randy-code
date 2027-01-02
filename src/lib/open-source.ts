@@ -12,6 +12,15 @@ export interface OpenSourceProject {
 
 export const openSourceProjects: OpenSourceProject[] = [
   {
+    name: "InfraLens",
+    description:
+      "Un outil open source qui rassemble les principaux signaux techniques d'un site dans un rapport lisible.",
+    tags: ["Next.js", "TypeScript", "Node.js"],
+    githubUrl: "https://github.com/Randy-R-code/randy-code",
+    projectSlug: "infralens",
+    articleSlug: "securiser-analyseur-url-contre-ssrf",
+  },
+  {
     name: "RepoCheckup",
     description:
       "CLI zero-config qui inspecte un repository JavaScript/TypeScript — configuration, outillage, tests et CI — et signale les incohérences qu'un reviewer expérimenté relèverait.",

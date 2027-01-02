@@ -1,5 +1,6 @@
 import { PageShell } from "@/components/layout/page-shell";
 import { IconTile, ProjectLogo } from "@/components/project-logo";
+import { FeaturedToolCard } from "@/components/tools/featured-tool-card";
 import { brand } from "@/lib/brand";
 import {
   TOOL_CATEGORY_LABELS,
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tools" },
 };
 
+const [flagshipTool, ...otherTools] = tools;
 const CATEGORY_ORDER: ToolCategory[] = ["web-api", "developer-utilities"];
 
 function ToolCard({ tool }: { tool: ToolEntry }) {
@@ -96,8 +98,11 @@ export default function ToolsPage() {
       icon="wrench"
     >
       <div className="flex flex-col gap-10">
+        <FeaturedToolCard tool={flagshipTool} />
         {CATEGORY_ORDER.map((category) => {
-          const categoryTools = tools.filter((t) => t.category === category);
+          const categoryTools = otherTools.filter(
+            (t) => t.category === category,
+          );
           if (categoryTools.length === 0) return null;
 
           return (
